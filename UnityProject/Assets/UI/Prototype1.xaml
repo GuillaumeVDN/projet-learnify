@@ -1,0 +1,27 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+    
+    <!-- Setting column and row count -->
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+        <RowDefinition />
+        <RowDefinition />
+    </Grid.RowDefinitions>
+    
+    <!-- Setting a text in the first row -->
+    <Border Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock Foreground="Red" FontWeight="Bold" FontSize="20" 
+                   Text="Learnify - Teacher Interface"
+                   />
+    </Border>
+    
+    <!-- Setting a button in the second row -->
+    <Border Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Button Foreground="Red" FontSize="14"
+                Content="Click to start sample VR animation"
+                Command="{Binding StartCommand}"
+                />
+    </Border>
+    
+</Grid>
