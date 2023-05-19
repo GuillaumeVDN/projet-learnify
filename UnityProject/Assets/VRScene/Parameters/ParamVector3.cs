@@ -6,8 +6,8 @@ namespace VRScene.Parameter {
         public ParamVector3(string name, Vector3 defaultValue, AllowChange whoCanChange = AllowChange.EVERYONE) : base(
             name, defaultValue, whoCanChange) {
         }
-        
-        /** Create a new fixed Vector3 parameter */
-        public static ParamVector3 of(Vector3 value) => new ParamVector3("<fixed param>", value, AllowChange.NOBODY);
+
+        public ParamVector3(Vector3 fixedValue) : this("<fixed param>", fixedValue, AllowChange.NOBODY) {
+        }
     }
 }

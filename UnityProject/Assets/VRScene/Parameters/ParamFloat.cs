@@ -20,7 +20,7 @@
             };
         }
 
-        /** Create a new fixed float parameter */
-        public static ParamFloat of(float value) => new ParamFloat("<fixed param>", value, AllowChange.NOBODY);
+        public ParamFloat(float fixedValue) : this("<fixed param>", fixedValue, AllowChange.NOBODY) {
+        }
     }
 }

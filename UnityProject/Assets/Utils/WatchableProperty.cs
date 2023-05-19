@@ -1,10 +1,8 @@
 ﻿using System;
 
 namespace Utils {
-    
     /** A mutable property that can be watched for changes */
     public class WatchableProperty<T> {
-        
         /** The current value of this property */
         public T Value {
             get => _value;
@@ -14,8 +12,9 @@ namespace Utils {
                 OnChange?.Invoke(previous, value);
             }
         }
+
         private T _value;
-        
+
         /** An event that's called when the value of this property changes */
         public event Action<T, T> OnChange;
 
@@ -23,7 +22,5 @@ namespace Utils {
         public WatchableProperty(T value) {
             _value = value;
         }
-        
     }
-    
 }

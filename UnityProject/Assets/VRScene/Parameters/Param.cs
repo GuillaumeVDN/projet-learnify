@@ -1,13 +1,20 @@
 ﻿using Utils;
 
 namespace VRScene.Parameter {
+    
     /** A parameter that will have an influence on the scene */
-    public class Param<T> {
+    public interface IParam {
         /** The name of this parameter */
-        public readonly string Name;
+        public string Name { get; }
 
         /** Who's allowed to change this parameter */
-        public readonly AllowChange WhoCanChange;
+        public AllowChange WhoCanChange { get; }
+    }
+    
+    /** A parameter that will have an influence on the scene */
+    public class Param<T> : IParam {
+        public string Name { get; }
+        public AllowChange WhoCanChange { get; }
 
         /** The default value of this parameter */
         public readonly T DefaultValue;

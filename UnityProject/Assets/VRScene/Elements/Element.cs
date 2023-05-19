@@ -10,7 +10,7 @@ namespace VRScene.Elements {
         /** The origin of this element */
         public readonly ParamVector3 Origin;
 
-        public Element(string name, ParamVector3 origin) {
+        protected Element(string name, ParamVector3 origin) {
             Name = name;
             Origin = origin;
         }
