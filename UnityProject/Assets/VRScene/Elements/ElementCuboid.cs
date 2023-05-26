@@ -1,0 +1,32 @@
+﻿using VRScene.Parameter;
+using VRScene.Render;
+
+namespace VRScene.Elements {
+    /** An element that will generate a 3D cuboid from its dimensions parameters */
+    public class ElementCuboid : Element {
+        /** The X dimension parameter of this cuboid */
+        public readonly ParamFloat DimensionX;
+        
+        /** The Y dimension parameter of this cuboid */
+        public readonly ParamFloat DimensionY;
+
+        /** The Z dimension parameter of this cuboid */
+        public readonly ParamFloat DimensionZ;
+
+        public ElementCuboid(string name, ParamVector3 origin,
+            ParamFloat dimensionX, ParamFloat dimensionY, ParamFloat dimensionZ
+        ) : base(name, origin) {
+            DimensionX = dimensionX;
+            DimensionY = dimensionY;
+            DimensionZ = dimensionZ;
+        }
+
+        public override RenderedObject Render() {
+            throw new System.NotImplementedException();
+        }
+
+        public void ApplyTo(Element element) {
+            throw new System.NotImplementedException();
+        }
+    }
+}

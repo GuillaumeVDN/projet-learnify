@@ -1,0 +1,73 @@
+Id,Name,Shape Library,Page ID,Contained By,Group,Line Source,Line Destination,Source Arrow,Destination Arrow,Status,Text Area 1,Text Area 2,Text Area 3,Comments
+1,Document,,,,,,,,,Draft,UML master project VR,,,
+2,Page,,,,,,,,,,Page 1,,,
+3,Class,UML,2,,,,,,,,Param<T>,​+ nom: string + defaultValue: T + OnChange: event Action<T> + studentCanChange: bool + teacherCanChange: bool,,
+4,Class,UML,2,,,,,,,,"<<interface>>
+RenderedObject","​+ render(origin: Vector3)
++ remove()",,
+5,Note,UML,2,,,,,,,,"Un paramètre qui aura une influence sur les objets affichés dans la scène et/ou son déroulement. Il peut être de n'importe quel type (int, float, Vector3, ...) et peut ou non être modifiable (soit par l'élève [via un contrôle d'UI], soit par le professeur [via son interface], soit automatiquement par le système)",,,
+6,Note,UML,2,,,,,,,,Une interface en charge d'ajouter et de supprimer des visualisations 3D dans la scène.,,,
+7,Class,UML,2,,,,,,,,Element,​+ nom: string + origin: ParamVector3,​+ render(): RenderedObject,
+8,Note,UML,2,,,,,,,,"Un élément qui va générer, à une certaine position, des visualisations 3D en fonction de son type et de de différents paramètres",,,
+9,Class,UML,2,,,,,,,,Function2V,"​+ nom: string + variableX: ParamFloat + variableY: ParamFloat
++ parameters: Dict<char, ParamFloat> + formula: string",,
+10,Class,UML,2,,,,,,,,Force,​+ target: ParamVector3,,
+11,Note,UML,2,,,,,,,,"Un vecteur, par exemple de force. Sa méthode render() va retourner une flèche à dessiner dans l'espace 3D. Sa méthode applyTo() va appliquer la force à l'objet cible.",,,
+12,Note,UML,2,,,,,,,,"Une fonction à deux variables. Sa méthode render() va retourner une mesh à afficher dans l'espace 3D, générée à partir de l'évaluation discrète de la fonction, avec ses deux variables d'entrée et les valeurs de ses paramètres.",,,
+13,Class,UML,2,,,,,,,,Cuboid,"​+ sizeX: ParamFloat + sizeY: ParamFloat
++ sizeZ: ParamFloat",,
+14,Note,UML,2,,,,,,,,"Un cube simple, avec ses dimensions (largeur, longueur, hauteur). Sa méthode render() va retourner un simple cube à dessiner dans l'espace 3D.",,,
+15,Class,UML,2,,,,,,,,RenderedCuboid,​+ dimensions: Vector3,,
+16,Note,UML,2,,,,,,,,Affichage d'un simple cuboïde avec des dimensions fixes.,,,
+17,Class,UML,2,,,,,,,,RenderedMesh,​+ mesh: Mesh,,
+18,Note,UML,2,,,,,,,,Affichage d'une mesh quelconque.,,,
+19,Class,UML,2,,,,,,,,Arrow,​+ origin: Vector3 + target: Vector3,,
+20,Note,UML,2,,,,,,,,Affichage d'une flèche d'un point à un autre.,,,
+21,Class,UML,2,,,,,,,,ParamFloat,​+ min: float + max: float,,
+22,Class,UML,2,,,,,,,,ParamVector3,,,
+23,Class,UML,2,,,,,,,,Sphere,​+ radius: ParamFloat,,
+24,Note,UML,2,,,,,,,,"Une sphère simple, avec son rayon. Sa méthode render() va retourner une simple sphère à dessiner dans l'espace 3D.",,,
+25,Class,UML,2,,,,,,,,"<<interface>>
+Applicable",​+ applyTo(element: Element),,
+26,Note,UML,2,,,,,,,,"Une interface en charge d'appliquer un élément à un autre dans un context donné. Par exemple, dans un exercice, appliquer une force à un cube lorsqu'on lance l'exercice.",,,
+27,Class,UML,2,,,,,,,,RenderedSphere,​+ radius: float,,
+28,Note,UML,2,,,,,,,,Affichage d'une simple sphère avec un rayon fixe.,,,
+29,Class,UML,2,,,,,,,,Scene,​+ nom: string + params: List<Parameter<?>> + elements: List<Element>,,
+30,Note,UML,2,,,,,,,,"Une scène simple, avec des paramètres et des éléments. Cette scène peut être lancée mais n'a pas de flux d'exécution (l'élève et/ou le professeurs peuvent simplement en changer les paramètres).",,,
+31,Class,UML,2,,,,,,,,FlowScene,​+ steps: List<Step>,"​+ start() + stop() + nextStep()
++ previousStep()",
+32,Note,UML,2,,,,,,,,"Une scène disposant d'un flux d'exécution (l'élève et/ou le professeur peuvent toujours en changer les paramètres, puis le professeur lance le flux d'exécution de la scène et peut en contrôler les étapes).",,,
+33,Class,UML,2,,,,,,,,Exercise,,​+ validate(): bool,
+34,Note,UML,2,,,,,,,,"Une scène d'exercice. L'élève et le professeur doivent changer les paramètres, puis le professeur lance le flux d'exécution, et l'exercice sera marqué comme réussi ou échoué après coup. Par exemple, un exercice où des vecteurs de force doivent être configurés dans l'objectif de faire atterrir un cube dans une zone prédéfinie.",,,
+35,Class,UML,2,,,,,,,,Step,"​+ values: Dict<Param<T>, T>
++ applyBindings: Dict<Applicable, Element>",,
+36,Note,UML,2,,,,,,,,"Une étape dans une scène avec flux d'exécution. Il est possible de fixer les valeurs de certains paramètres de la scène, et également de définir quels éléments doivent s'appliquer sur quoi.",,,
+37,Line,,2,,,5,3,None,None,,,,,
+38,Line,,2,,,6,4,None,None,,,,,
+39,Line,,2,,,8,7,None,None,,,,,
+40,Line,,2,,,7,9,None,Generalization,,,,,
+41,Line,,2,,,7,10,None,Generalization,,,,,
+42,Line,,2,,,11,10,None,None,,,,,
+43,Line,,2,,,12,9,None,None,,,,,
+44,Line,,2,,,7,13,None,Generalization,,,,,
+45,Line,,2,,,14,13,None,None,,,,,
+46,Line,,2,,,4,15,None,Generalization,,,,,
+47,Line,,2,,,15,16,None,None,,,,,
+48,Line,,2,,,4,17,None,Generalization,,,,,
+49,Line,,2,,,17,18,None,None,,,,,
+50,Line,,2,,,4,19,None,Generalization,,,,,
+51,Line,,2,,,19,20,None,None,,,,,
+52,Line,,2,,,3,21,None,Generalization,,<<bind: T -> Float>>,,,
+53,Line,,2,,,,22,None,Generalization,,<<bind: T -> Vector3>>,,,
+54,Line,,2,,,7,23,None,Generalization,,,,,
+55,Line,,2,,,24,23,None,None,,,,,
+56,Line,,2,,,26,25,None,None,,,,,
+57,Line,,2,,,25,10,None,Generalization,,,,,
+58,Line,,2,,,4,27,None,Generalization,,,,,
+59,Line,,2,,,27,28,None,None,,,,,
+60,Line,,2,,,30,29,None,None,,,,,
+61,Line,,2,,,29,31,None,Generalization,,,,,
+62,Line,,2,,,32,31,None,None,,,,,
+63,Line,,2,,,31,33,None,Generalization,,,,,
+64,Line,,2,,,34,33,None,None,,,,,
+65,Line,,2,,,36,35,None,None,,,,,
