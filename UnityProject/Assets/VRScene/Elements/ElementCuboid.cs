@@ -1,4 +1,5 @@
-﻿using VRScene.Parameter;
+﻿using UnityEngine;
+using VRScene.Parameter;
 using VRScene.Render;
 
 namespace VRScene.Elements {
@@ -6,7 +7,7 @@ namespace VRScene.Elements {
     public class ElementCuboid : Element {
         /** The X dimension parameter of this cuboid */
         public readonly ParamFloat DimensionX;
-        
+
         /** The Y dimension parameter of this cuboid */
         public readonly ParamFloat DimensionY;
 
@@ -21,9 +22,12 @@ namespace VRScene.Elements {
             DimensionZ = dimensionZ;
         }
 
-        public override RenderedObject BuildRendered() {
-            throw new System.NotImplementedException();
-        }
+        public override RenderedObject BuildRendered() =>
+            new RenderedCuboid(new Vector3(
+                DimensionX.CurrentValue.Value,
+                DimensionY.CurrentValue.Value,
+                DimensionZ.CurrentValue.Value
+            ));
 
         public void ApplyTo(Element element) {
             throw new System.NotImplementedException();

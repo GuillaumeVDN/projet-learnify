@@ -13,8 +13,8 @@ namespace VRScene.Elements {
             Radius = radius;
         }
 
-        public override RenderedObject BuildRendered() {
-            throw new System.NotImplementedException();
-        }
+        public override RenderedObject BuildRendered() =>
+            new RenderedSphere(Radius.CurrentValue.Value);
+
     }
 }

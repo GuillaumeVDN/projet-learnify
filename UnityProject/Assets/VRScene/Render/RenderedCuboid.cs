@@ -5,17 +5,24 @@ namespace VRScene.Render {
     public class RenderedCuboid : RenderedObject {
         /** The dimensions of this cuboid */
         public readonly Vector3 Dimensions;
+        
+        private GameObject _cube;  // active game object
 
         public RenderedCuboid(Vector3 dimensions) {
             Dimensions = dimensions;
         }
         
         public void Create(Vector3 position) {
-            throw new System.NotImplementedException();
+            _cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _cube.transform.localScale = Dimensions;
+            _cube.transform.position = position;
         }
 
         public void Remove() {
-            throw new System.NotImplementedException();
+            if (_cube) {
+                GameObject.Destroy(_cube);
+                _cube = null;
+            }
         }
     }
 }

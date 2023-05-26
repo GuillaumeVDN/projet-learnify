@@ -6,16 +6,23 @@ namespace VRScene.Render {
         /** The radius of this sphere */
         public readonly float Radius;
 
+        private GameObject _sphere;  // active game object
+
         public RenderedSphere(float radius) {
             Radius = radius;
         }
 
         public void Create(Vector3 position) {
-            throw new System.NotImplementedException();
+            _sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            _sphere.transform.localScale = new(Radius, Radius, Radius);
+            _sphere.transform.position = position;
         }
 
         public void Remove() {
-            throw new System.NotImplementedException();
+            if (_sphere) {
+                GameObject.Destroy(_sphere);
+                _sphere = null;
+            }
         }
     }
 }
