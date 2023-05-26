@@ -14,9 +14,8 @@ namespace VRScene.Elements {
             Name = name;
             Origin = origin;
         }
-            
+
         /** Render this element with its current properties and parameter values */
-        public abstract RenderedObject Render();
-        
+        public abstract RenderedObject BuildRendered();
     }
 }

@@ -21,7 +21,7 @@ namespace VRScene.Elements {
             DimensionZ = dimensionZ;
         }
 
-        public override RenderedObject Render() {
+        public override RenderedObject BuildRendered() {
             throw new System.NotImplementedException();
         }
 
