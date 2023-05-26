@@ -22,7 +22,9 @@ public class Prototype1 : MonoBehaviour {
     }
     
     public void OnClickStart(object parameter) {
-        Debug.Log("Launch VR scene here");
+        Debug.Log("Change page");
+        var view = GetComponent<NoesisView>();
+        view.Content.DataContext = new Page2();
     }
 
 }
