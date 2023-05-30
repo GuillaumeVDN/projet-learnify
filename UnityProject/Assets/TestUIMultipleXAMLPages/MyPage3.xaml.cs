@@ -1,9 +1,9 @@
 #define NOESIS
 using Noesis;
 
-namespace TestUIMultipleXAML {
-    public partial class MyComponent2 : Noesis.UserControl {
-        public MyComponent2() {
+namespace TestUIMultipleXAMLPages {
+    public partial class MyPage3 : Noesis.UserControl {
+        public MyPage3() {
             InitializeComponent();
         }
 

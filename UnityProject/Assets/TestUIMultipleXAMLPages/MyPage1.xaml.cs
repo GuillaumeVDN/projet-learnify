@@ -1,9 +1,9 @@
 #define NOESIS
 using Noesis;
 
-namespace TestUIMultipleXAML {
-    public partial class MyMain : Noesis.Grid {
-        public MyMain() {
+namespace TestUIMultipleXAMLPages {
+    public partial class MyPage1 : Noesis.UserControl {
+        public MyPage1() {
             InitializeComponent();
         }
 
