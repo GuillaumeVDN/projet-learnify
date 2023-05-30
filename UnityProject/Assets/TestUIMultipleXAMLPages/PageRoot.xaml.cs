@@ -14,10 +14,6 @@ namespace TestUIMultipleXAMLPages {
         public ICommand CommandPage3 { get; private set; }
         
         public PageRoot() {
-            InitializeComponent();
-        }
-
-        private void InitializeComponent() {
             NoesisUnity.LoadComponent(this);
             DataContext = this;
             
