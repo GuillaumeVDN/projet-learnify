@@ -1,0 +1,8 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TestUIMultipleXAML.MyComponent1"
+             x:Name="MyComponent1"
+             Background="#00FF00">
+
+    <TextBlock Text="[Component : MyComponent1]" />
+
+</UserControl>
