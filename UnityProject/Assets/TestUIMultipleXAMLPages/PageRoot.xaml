@@ -1,0 +1,39 @@
+<UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TestUIMultipleXAMLPages.PageRoot"
+             x:Name="PageRoot"
+             xmlns:local="clr-namespace:TestUIMultipleXAMLPages"
+             Background="#8ABEE1">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+       
+        
+        <Grid Grid.Row="1" Margin="10,10,10,10" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <local:MyPage1 x:Name="MyPage1Instance" Visibility="Visible" />
+            <local:MyPage2 x:Name="MyPage2Instance" Visibility="Hidden" />
+            <local:MyPage3 x:Name="MyPage3Instance" Visibility="Hidden" />
+            <local:MyPage4 x:Name="MyPage4Instance" Visibility="Hidden" />
+            <local:MyPage5 x:Name="MyPage5Instance" Visibility="Hidden" />
+        </Grid>
+
+       <!-- <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+        
+           <Button Grid.Column="0" x:Name="Page1" Content="Go to page 1" Command="{Binding CommandPage1}" />
+            <Button Grid.Column="1" x:Name="Page2" Content="Go to page 2" Command="{Binding CommandPage2}" />
+            <Button Grid.Column="2" x:Name="Page3" Content="Go to page 3" Command="{Binding CommandPage3}" />
+        </Grid>-->
+
+    </Grid>
+
+</UserControl>

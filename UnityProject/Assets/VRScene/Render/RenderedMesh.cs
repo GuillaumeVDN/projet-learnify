@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 namespace VRScene.Render {
-    /** An arrow visual that will be added to the scene */
+    /** An mesh visual that will be added to the scene */
     public class RenderedMesh : RenderedObject {
         /** The mesh to render */
         public readonly Mesh Mesh;
