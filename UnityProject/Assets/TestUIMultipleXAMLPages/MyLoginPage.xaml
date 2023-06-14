@@ -1,6 +1,6 @@
 <UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    x:Class="TestUIMultipleXAMLPages.MyPage1"             
-    x:Name="MyPage1"
+    x:Class="TestUIMultipleXAMLPages.MyLoginPage"             
+    x:Name="MyLoginPage"
     Background="#FF0000">
 
     <Grid>
@@ -18,7 +18,7 @@
                     <TextBox x:Name="userName" Placeholder="Placeholder" Margin="0,0,0,10" Background="white" Foreground="#2A2E88"/>
                     <TextBlock Text="Mot de passe" FontSize="15" TextAlignment="Left" Margin="0,0,0,5" Foreground="white"/>
                     <TextBox x:Name="mdp" Placeholder="Placeholder" Margin="0,0,0,10" Background="white" Foreground="#2A2E88"/>
-                    <Button  Command="{Binding CommandPage3}" Content="Valider" Background="#F9B233" Margin="0,0,0,10" FontSize="15" Width="100"/>
+                    <Button  Command="{Binding CommandNiveauxPage}" Content="Valider" Background="#F9B233" Margin="0,0,0,10" FontSize="15" Width="100"/>
                     <Button  Command="{Binding CommandPrintText}" Content="TEXT" Background="#F9B233" Margin="0,0,0,10" FontSize="15" Width="100"/>
                     <StackPanel Orientation="Horizontal" >
                         <TextBlock Text="Politique de confidentialité" FontSize="10" TextAlignment="Center" Margin="0,0,20,20" Foreground="white"/>

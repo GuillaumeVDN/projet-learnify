@@ -15,11 +15,11 @@
        
         
         <Grid Grid.Row="1" Margin="10,10,10,10" VerticalAlignment="Center" HorizontalAlignment="Center">
-            <local:MyPage1 x:Name="MyPage1Instance" Visibility="Visible" />
-            <local:MyPage2 x:Name="MyPage2Instance" Visibility="Hidden" />
-            <local:MyPage3 x:Name="MyPage3Instance" Visibility="Hidden" />
-            <local:MyPage4 x:Name="MyPage4Instance" Visibility="Hidden" />
-            <local:MyPage5 x:Name="MyPage5Instance" Visibility="Hidden" />
+            <local:MyLoginPage x:Name="MyLoginPageInstance" Visibility="Visible" />
+            <local:NiveauxPage x:Name="NiveauxPageInstance" Visibility="Hidden" />
+            <local:ThemesPage x:Name="ThemesPageInstance" Visibility="Hidden" />
+            <local:ChapitresPage x:Name="ChapitresPageInstance" Visibility="Hidden" />
+            <local:SimulationsPage x:Name="SimulationsPageInstance" Visibility="Hidden" />
         </Grid>
 
        <!-- <Grid Grid.Row="2">

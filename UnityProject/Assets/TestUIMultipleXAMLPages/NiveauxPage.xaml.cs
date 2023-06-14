@@ -1,8 +1,8 @@
 using Noesis;
 
 namespace TestUIMultipleXAMLPages {
-    public class MyPage2 : UserControl {
-        public MyPage2() {
+    public class NiveauxPage : UserControl {
+        public NiveauxPage() {
             NoesisUnity.LoadComponent(this);
         }
     }

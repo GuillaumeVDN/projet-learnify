@@ -6,18 +6,17 @@ using UnityEngine;
 namespace TestUIMultipleXAMLPages {
     public class PageRoot : UserControl {
         
-        private UserControl MyPage1Instance;
-        private UserControl MyPage2Instance;
-        private UserControl MyPage3Instance;
+        private UserControl MyLoginPageInstance;
+        private UserControl NiveauxPageInstance;
+        private UserControl ThemesPageInstance;
+        private UserControl ChapitresPageInstance;
+        private UserControl SimulationsPageInstance;
 
-        private UserControl MyPage4Instance;
-        private UserControl MyPage5Instance;
-
-        public ICommand CommandPage1 { get; private set; }
-        public ICommand CommandPage2 { get; private set; }
-        public ICommand CommandPage3 { get; private set; }
-        public ICommand CommandPage4 { get; private set; }
-        public ICommand CommandPage5 { get; private set; }
+        public ICommand CommandMyLoginPage { get; private set; }
+        public ICommand CommandNiveauxPage { get; private set; }
+        public ICommand CommandThemesPage { get; private set; }
+        public ICommand CommandChapitresPage { get; private set; }
+        public ICommand CommandSimulationsPage { get; private set; }
         
         private TextBox MyTextbox;
         public ICommand CommandPrintText { get; private set; }
@@ -26,28 +25,28 @@ namespace TestUIMultipleXAMLPages {
             NoesisUnity.LoadComponent(this);
             DataContext = this;
             
-            MyPage1Instance = (UserControl) FindName("MyPage1Instance");
-            MyPage2Instance = (UserControl) FindName("MyPage2Instance");
-            MyPage3Instance = (UserControl) FindName("MyPage3Instance");
-            MyPage4Instance = (UserControl) FindName("MyPage4Instance");
-            MyPage5Instance = (UserControl) FindName("MyPage5Instance");
+            MyLoginPageInstance = (UserControl) FindName("MyLoginPageInstance");
+            NiveauxPageInstance = (UserControl) FindName("NiveauxPageInstance");
+            ThemesPageInstance = (UserControl) FindName("ThemesPageInstance");
+            ChapitresPageInstance = (UserControl) FindName("ChapitresPageInstance");
+            SimulationsPageInstance = (UserControl) FindName("SimulationsPageInstance");
 
-            CommandPage1 = new UIDelegateCommand(_ => SetActivePage(MyPage1Instance));
-            CommandPage2 = new UIDelegateCommand(_ => SetActivePage(MyPage2Instance));
-            CommandPage3 = new UIDelegateCommand(_ => SetActivePage(MyPage3Instance));
-            CommandPage4 = new UIDelegateCommand(_ => SetActivePage(MyPage4Instance));
-            CommandPage5 = new UIDelegateCommand(_ => SetActivePage(MyPage5Instance));
+            CommandMyLoginPage = new UIDelegateCommand(_ => SetActivePage(MyLoginPageInstance));
+            CommandNiveauxPage = new UIDelegateCommand(_ => SetActivePage(NiveauxPageInstance));
+            CommandThemesPage = new UIDelegateCommand(_ => SetActivePage(ThemesPageInstance));
+            CommandChapitresPage = new UIDelegateCommand(_ => SetActivePage(ChapitresPageInstance));
+            CommandSimulationsPage = new UIDelegateCommand(_ => SetActivePage(SimulationsPageInstance));
 
             MyTextbox = (TextBox)FindName("mdp");
             CommandPrintText = new UIDelegateCommand(PrintText);
         }
         
         private void SetActivePage(UserControl page) {
-            MyPage1Instance.Visibility = Visibility.Hidden;
-            MyPage2Instance.Visibility = Visibility.Hidden;
-            MyPage3Instance.Visibility = Visibility.Hidden;
-            MyPage4Instance.Visibility = Visibility.Hidden;
-            MyPage5Instance.Visibility = Visibility.Hidden;
+            MyLoginPageInstance.Visibility = Visibility.Hidden;
+            NiveauxPageInstance.Visibility = Visibility.Hidden;
+            ThemesPageInstance.Visibility = Visibility.Hidden;
+            ChapitresPageInstance.Visibility = Visibility.Hidden;
+            SimulationsPageInstance.Visibility = Visibility.Hidden;
             page.Visibility = Visibility.Visible;
         }
 

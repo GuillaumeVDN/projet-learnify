@@ -1,6 +1,6 @@
 <UserControl xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    x:Class="TestUIMultipleXAMLPages.MyPage5"     
-    x:Name="MyPage5"
+    x:Class="TestUIMultipleXAMLPages.SimulationsPage"     
+    x:Name="SimulationsPage"
     Background="#0000FF">
 
     <Grid
@@ -20,9 +20,9 @@
                  <Border Margin="4" DockPanel.Dock="Right" Height="50">
                      <StackPanel Orientation="Horizontal">
                          <TextBlock Text="Professeur X" FontSize="15" TextAlignment="Left" Margin="0,15,0,5" Foreground="white" />
-                         <Button Background="Transparent" Command="{Binding CommandPage1}">
-                            <Image Source="../UI/power-icon.png" Width="30" Margin="20,10,10,10"/>
-                         </Button>
+                         <Button Background="Transparent" Command="{Binding CommandMyLoginPage}" Width="40">
+                          <Image Source="../UI/power-icon.png"/>
+                       </Button>
                          
                      </StackPanel>
                  </Border>
@@ -58,7 +58,9 @@
                              
                             
                              <DockPanel DockPanel.Dock="Top" LastChildFill="False">
-                                <Button Background="green" Width="30" Command="{Binding CommandPage4}"></Button>
+                              <Button Background="#0F70B7" Command="{Binding CommandChapitresPage}" Width="50" Height="30">
+                                <Image Source="../UI/back-arrow.png" Width="50"/>
+                              </Button>
                                 <Border CornerRadius="8" Background="#0F70B7" Margin="0" Padding="0" DockPanel.Dock="Top">
                                     <TextBlock Text="Simulations" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="white" />
                                 </Border>

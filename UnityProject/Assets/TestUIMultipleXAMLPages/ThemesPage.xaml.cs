@@ -1,8 +1,9 @@
+#define NOESIS
 using Noesis;
 
 namespace TestUIMultipleXAMLPages {
-    public class MyPage4 : UserControl {
-        public MyPage4() {
+    public class ThemesPage : UserControl {
+        public ThemesPage() {
             NoesisUnity.LoadComponent(this);
         }
     }
