@@ -11,13 +11,14 @@ namespace TestUIMultipleXAMLPages {
         private UserControl ThemesPageInstance;
         private UserControl ChapitresPageInstance;
         private UserControl SimulationsPageInstance;
+        private UserControl SampleSimulationPageInstance;
 
         public ICommand CommandMyLoginPage { get; private set; }
         public ICommand CommandNiveauxPage { get; private set; }
         public ICommand CommandThemesPage { get; private set; }
         public ICommand CommandChapitresPage { get; private set; }
         public ICommand CommandSimulationsPage { get; private set; }
-        
+        public ICommand CommandSampleSimulationPage { get; private set; }
         private TextBox MyTextbox;
         public ICommand CommandPrintText { get; private set; }
 
@@ -30,12 +31,14 @@ namespace TestUIMultipleXAMLPages {
             ThemesPageInstance = (UserControl) FindName("ThemesPageInstance");
             ChapitresPageInstance = (UserControl) FindName("ChapitresPageInstance");
             SimulationsPageInstance = (UserControl) FindName("SimulationsPageInstance");
+            SampleSimulationPageInstance = (UserControl) FindName("SampleSimulationPageInstance");
 
             CommandMyLoginPage = new UIDelegateCommand(_ => SetActivePage(MyLoginPageInstance));
             CommandNiveauxPage = new UIDelegateCommand(_ => SetActivePage(NiveauxPageInstance));
             CommandThemesPage = new UIDelegateCommand(_ => SetActivePage(ThemesPageInstance));
             CommandChapitresPage = new UIDelegateCommand(_ => SetActivePage(ChapitresPageInstance));
             CommandSimulationsPage = new UIDelegateCommand(_ => SetActivePage(SimulationsPageInstance));
+            CommandSampleSimulationPage = new UIDelegateCommand(_ => SetActivePage(SampleSimulationPageInstance));
 
             MyTextbox = (TextBox)FindName("mdp");
             CommandPrintText = new UIDelegateCommand(PrintText);
@@ -47,6 +50,7 @@ namespace TestUIMultipleXAMLPages {
             ThemesPageInstance.Visibility = Visibility.Hidden;
             ChapitresPageInstance.Visibility = Visibility.Hidden;
             SimulationsPageInstance.Visibility = Visibility.Hidden;
+            SampleSimulationPageInstance.Visibility = Visibility.Hidden;
             page.Visibility = Visibility.Visible;
         }
 

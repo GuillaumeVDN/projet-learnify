@@ -66,21 +66,21 @@
                                 </Border>
                              </DockPanel>
                              <DockPanel DockPanel.Dock="Top">
-                                 <Button Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
+                                 <Button Command="{Binding CommandSampleSimulationPage}" Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
                                  <TextBlock Text="Exercice 1" FontSize="15" TextAlignment="Left" Margin="10,10,10,10" Foreground="#0F70B7" DockPanel.Dock="Left"/>
                              </DockPanel>
                              <Border DockPanel.Dock="Top">
                                  <Line X1="0" Y1="0" X2="600" Y2="0" Stroke="#8ABEE1" StrokeThickness="3" Margin="4" />
                              </Border>
                              <DockPanel DockPanel.Dock="Top">
-                                 <Button Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
+                                 <Button Command="{Binding CommandSampleSimulationPage}" Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
                                  <TextBlock Text="Exercice 2" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="#0F70B7" DockPanel.Dock="Left"/>
                              </DockPanel>
                              <Border DockPanel.Dock="Top">
                                  <Line X1="0" Y1="0" X2="600" Y2="0" Stroke="#8ABEE1" StrokeThickness="3" Margin="4" />
                              </Border>
                              <DockPanel DockPanel.Dock="Top">
-                                 <Button Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
+                                 <Button Command="{Binding CommandSampleSimulationPage}" Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
                                  <TextBlock Text="Démonstration 1" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="#0F70B7" DockPanel.Dock="Left" />
                              </DockPanel>
                          </DockPanel>

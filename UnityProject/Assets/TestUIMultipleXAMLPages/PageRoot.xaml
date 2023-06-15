@@ -20,6 +20,7 @@
             <local:ThemesPage x:Name="ThemesPageInstance" Visibility="Hidden" />
             <local:ChapitresPage x:Name="ChapitresPageInstance" Visibility="Hidden" />
             <local:SimulationsPage x:Name="SimulationsPageInstance" Visibility="Hidden" />
+            <local:SampleSimulationPage x:Name="SampleSimulationPageInstance" Visibility="Hidden" />
         </Grid>
 
        <!-- <Grid Grid.Row="2">
