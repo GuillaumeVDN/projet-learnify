@@ -1,15 +1,15 @@
 ﻿using System.Collections.Generic;
 using JetBrains.Annotations;
-using VRScene.Elements;
-using VRScene.Parameter;
+using VRSimulation.Elements;
+using VRSimulation.Parameter;
 
-namespace VRScene.Scene {
+namespace Simulation.Simulation {
     /** A scene with parameters, elements and an execution flow */
-    public class FlowScene : Scene {
+    public class FlowVRSimulation : VRSimulation {
         /** The steps of this scene's execution flow */
         public readonly List<Step> Steps;
         
-        public FlowScene(string name, List<IParam> parameters, List<Element> elements,
+        public FlowVRSimulation(string name, List<IParam> parameters, List<Element> elements,
             List<Step> steps
         ) : base(name, parameters, elements) {
             Steps = steps;

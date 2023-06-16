@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
-using VRScene.Parameter;
-using VRScene.Render;
+using VRSimulation.Parameter;
+using VRSimulation.Render;
 
-namespace VRScene.Elements {
+namespace VRSimulation.Elements {
     /** An element that will generate a 3D cuboid from its dimensions parameters */
     public class ElementCuboid : Element {
         /** The X dimension parameter of this cuboid */

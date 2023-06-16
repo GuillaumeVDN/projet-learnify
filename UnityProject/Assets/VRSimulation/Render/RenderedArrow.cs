@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace VRScene.Render {
+namespace VRSimulation.Render {
     /** An arrow visual that will be added to the scene */
     public class RenderedArrow : RenderedObject {
         /** The origin of the arrow */

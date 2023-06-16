@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace VRScene.Render {
+namespace VRSimulation.Render {
     /** An mesh visual that will be added to the scene */
     public class RenderedMesh : RenderedObject {
         /** The mesh to render */

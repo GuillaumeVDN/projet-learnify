@@ -1,7 +1,7 @@
-﻿using VRScene.Parameter;
-using VRScene.Render;
+﻿using VRSimulation.Parameter;
+using VRSimulation.Render;
 
-namespace VRScene.Elements {
+namespace VRSimulation.Elements {
     /** An element that will generate a 3D vector arrow to a certain target parameter.
      * It can also be applied to other elements as a force. */
     public class ElementVector : Element, Applicable {
@@ -14,9 +14,8 @@ namespace VRScene.Elements {
             Target = target;
         }
 
-        public override RenderedObject BuildRendered() {
-            throw new System.NotImplementedException();
-        }
+        public override RenderedObject BuildRendered() =>
+            new RenderedArrow(Origin.CurrentValue.Value, Target.CurrentValue.Value);
 
         public void ApplyTo(Element element) {
             throw new System.NotImplementedException();

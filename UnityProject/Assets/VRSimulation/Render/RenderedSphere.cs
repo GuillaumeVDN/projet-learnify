@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace VRScene.Render {
+namespace VRSimulation.Render {
     /** A sphere that will be added to the scene */
     public class RenderedSphere : RenderedObject {
         /** The radius of this sphere */

@@ -1,7 +1,7 @@
-﻿using VRScene.Parameter;
-using VRScene.Render;
+﻿using VRSimulation.Parameter;
+using VRSimulation.Render;
 
-namespace VRScene.Elements {
+namespace VRSimulation.Elements {
     /** An element that will generate 3D objects depending on scene parameters */
     public abstract class Element {
         /** The name of this element */

@@ -1,4 +1,4 @@
-﻿namespace VRScene.Parameter {
+﻿namespace VRSimulation.Parameter {
     /** A float parameter that will have an influence on the scene */
     public class ParamFloat : Param<float> {
         /** The minimum value this parameter can have */

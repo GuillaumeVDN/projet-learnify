@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace VRScene.Render {
+namespace VRSimulation.Render {
     /** A generated 3D object that will be added to the scene */
     public interface RenderedObject {
         /** Create this object at said position in the scene */

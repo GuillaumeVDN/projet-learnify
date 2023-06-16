@@ -1,7 +1,7 @@
-﻿using VRScene.Parameter;
-using VRScene.Render;
+﻿using VRSimulation.Parameter;
+using VRSimulation.Render;
 
-namespace VRScene.Elements {
+namespace VRSimulation.Elements {
     /** An element that will generate a 3D sphere from its radius parameter */
     public class ElementSphere : Element {
         /** The radius parameter of this sphere */

@@ -1,6 +1,6 @@
 ﻿using Utils;
 
-namespace VRScene.Parameter {
+namespace VRSimulation.Parameter {
     
     /** A parameter that will have an influence on the scene */
     public interface IParam {

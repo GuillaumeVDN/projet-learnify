@@ -2,9 +2,9 @@
 using VRSimulation.Elements;
 using VRSimulation.Parameter;
 
-namespace Simulation {
+namespace Simulation.Simulation {
     /** A scene with parameters and elements */
-    public class Simulation {
+    public class VRSimulation {
         /** The name of this scene */
         public readonly string Name;
 
@@ -14,7 +14,7 @@ namespace Simulation {
         /** The elements of this scene */
         public readonly List<Element> Elements;
         
-        public Simulation(string name, List<IParam> parameters, List<Element> elements) {
+        public VRSimulation(string name, List<IParam> parameters, List<Element> elements) {
             Name = name;
             Parameters = parameters;
             Elements = elements;

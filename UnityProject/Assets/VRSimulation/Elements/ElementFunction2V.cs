@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using VRScene.Parameter;
-using VRScene.Render;
+using VRSimulation.Parameter;
+using VRSimulation.Render;
 
-namespace VRScene.Elements {
+namespace VRSimulation.Elements {
     /** An element that will generate a 3D mesh from a formula and its various parameters */
     public class ElementFunction2V : Element {
         /** The X range of this function */

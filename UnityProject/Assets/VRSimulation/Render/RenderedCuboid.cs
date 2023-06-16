@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace VRScene.Render {
+namespace VRSimulation.Render {
     /** A cuboid that will be added to the scene */
     public class RenderedCuboid : RenderedObject {
         /** The dimensions of this cuboid */
