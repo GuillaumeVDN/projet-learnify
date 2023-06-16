@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
-using VRScene.Elements;
-using VRScene.Parameter;
+using VRSimulation.Elements;
+using VRSimulation.Parameter;
 
-namespace VRScene.Scene {
+namespace Simulation {
     /** A scene with parameters and elements */
-    public class Scene {
+    public class Simulation {
         /** The name of this scene */
         public readonly string Name;
 
@@ -13,8 +13,8 @@ namespace VRScene.Scene {
 
         /** The elements of this scene */
         public readonly List<Element> Elements;
-
-        public Scene(string name, List<IParam> parameters, List<Element> elements) {
+        
+        public Simulation(string name, List<IParam> parameters, List<Element> elements) {
             Name = name;
             Parameters = parameters;
             Elements = elements;
