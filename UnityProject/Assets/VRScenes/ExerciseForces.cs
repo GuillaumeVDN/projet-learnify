@@ -11,18 +11,24 @@ namespace VRSimulation {
         public ExerciseForces() {
             var paramCubeOrigin = new ParamVector3(Vector3.one);
             var paramCubeDimensions = new ParamFloat(1);
-            var paramForce1Target = new ParamVector3("Target of Force vector 1", Vector3.up);
-            var paramForce2Target = new ParamVector3("Target of Force vector 2", Vector3.up);
-            var paramForce3Target = new ParamVector3("Target of Force vector 3", Vector3.up);
+            var paramForce1Target = new ParamVector3("Cible de Vecteur de force 1", Vector3.up);
+            var paramForce2Target = new ParamVector3("Cible de Vecteur de force 2", Vector3.up);
+            var paramForce3Target = new ParamVector3("Cible de Vecteur de force 3", Vector3.up);
 
-            var elemCube = new ElementCuboid("Cube", paramCubeOrigin, paramCubeDimensions, paramCubeDimensions, paramCubeDimensions);
-            var elemForce1 = new ElementVector("Force vector 1", paramCubeOrigin, paramForce1Target);
-            var elemForce2 = new ElementVector("Force vector 2", paramCubeOrigin, paramForce2Target);
-            var elemForce3 = new ElementVector("Force vector 3", paramCubeOrigin, paramForce3Target);
+            var paramTestFloat1 = new ParamFloat("Paramètre 1", 0.5f, minValue: -1f, maxValue: 2f);
+            var paramTestFloat2 = new ParamFloat("Paramètre 2", -0.5f, minValue: -4f, maxValue: 6f);
+            var paramTestFloat3 = new ParamFloat("Paramètre 3", 25.5f, minValue: -1f, maxValue: 45f);
+            var paramTestFloat4 = new ParamFloat("Paramètre 4", 0.5f, minValue: -1f, maxValue: 4f);
+
+            var elemCube = new ElementCuboid("Cube", paramCubeOrigin, paramTestFloat1, paramCubeDimensions, paramCubeDimensions);
+            var elemForce1 = new ElementVector("Vecteur de force 1", paramCubeOrigin, paramForce1Target);
+            var elemForce2 = new ElementVector("Vecteur de force 2", paramCubeOrigin, paramForce2Target);
+            var elemForce3 = new ElementVector("Vecteur de force 3", paramCubeOrigin, paramForce3Target);
 
             vrSimulation = new Exercise(
                 "Exercise on force vectors",
-                parameters: new() { paramCubeOrigin, paramCubeDimensions, paramForce1Target, paramForce2Target, paramForce3Target },
+                parameters: new() { paramCubeOrigin, paramCubeDimensions, paramForce1Target, paramForce2Target, paramForce3Target,
+                    paramTestFloat1, paramTestFloat2, paramTestFloat3, paramTestFloat4 },
                 elements: new() { elemCube, elemForce1, elemForce2, elemForce3 },
                 steps: new() {
                     new Step(applyBindings: new() {

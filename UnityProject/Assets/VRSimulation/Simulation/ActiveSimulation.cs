@@ -21,7 +21,7 @@ namespace Simulation.Simulation {
         private Dictionary<Element, RenderedObject> _rendered = new();
         
         /** The generated sliders for ParamFloats */
-        private Dictionary<ParamFloat, ParamFloatSlider> _sliders = new();
+        private Dictionary<ParamFloat, Slider> _sliders = new();
 
         private void Start() {
             RenderAll();
@@ -39,15 +39,36 @@ namespace Simulation.Simulation {
                     // spawn slider at correct position
                     var transformUI = UI.transform;
                     var sliderObj = Instantiate(UISliderPrefab, transformUI);
-                    //sliderObj.transform.localScale = Vector3.one;
+                    
                     sliderObj.transform.localPosition += new Vector3(0, offset, 0);
                     offset += UIModalParamSlidersOffsetY;
                     
-                    // setup slider and listener
+                    // setup slider
                     var slider = sliderObj.GetComponent<Slider>();
-                    var paramSlider = new ParamFloatSlider(this, param, slider);
-                    paramSlider.Setup();
-                    _sliders[param] = paramSlider;
+                    var transformSlider = slider.transform;
+                    var sliderTextTitle = slider.transform.Find("TextTitle").GetComponent<Text>();
+                    var sliderTextValue = slider.transform.Find("TextValue").GetComponent<Text>();
+
+                    transformSlider.name = "Param_" + param.Name;
+                    sliderTextTitle.text = param.Name;
+                    slider.minValue = param.MinValue;
+                    slider.maxValue = param.MaxValue;
+                    
+                    // setup listener and set default value
+                    var dependingElements = vrSimulation.Elements
+                        .FindAll(it => it)
+                    
+                    slider.onValueChanged.AddListener(value => {
+                        Debug.Log("Value changed to " + value + " for " + _param.Name);
+                        
+                        param.CurrentValue.Value = value;
+                        sliderTextValue.text = value.ToString("F2");
+                        
+                        // TODO : render elements that have this param
+                    });
+                    slider.value = param.CurrentValue.Value;
+                    
+                    _sliders[param] = slider;
                 }
             }
             Destroy(UISliderPrefab);
