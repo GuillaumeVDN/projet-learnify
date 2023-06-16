@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +9,10 @@ using VRSimulation.Render;
 namespace Simulation.Simulation {
     public class ActiveSimulation : MonoBehaviour {
 
+        [Header("Elements")]
+        [SerializeField] private Transform ElementsOrigin;
+        
+        [Header("UI")]
         [SerializeField] private Canvas UI;
         [SerializeField] private GameObject UIModalParamSliders;
         [SerializeField] private float UIModalParamSlidersOffsetY = -50f;
@@ -19,9 +21,9 @@ namespace Simulation.Simulation {
         /** The working scene (initialized in subclass constructor) */
         protected VRSimulation vrSimulation;
         
-        private Dictionary<Element, RenderedObject> _rendered = new();
-        private HashSet<Element> _toRefresh = new();
-        private Dictionary<ParamFloat, Slider> _sliders = new();
+        private readonly Dictionary<Element, RenderedObject> _rendered = new();
+        private readonly HashSet<Element> _toRefresh = new();
+        private readonly Dictionary<ParamFloat, Slider> _sliders = new();
 
         private void Start() {
             // spawn sliders for ParamFloats
@@ -86,7 +88,7 @@ namespace Simulation.Simulation {
                 existing.Remove();
             
             var rendered = element.BuildRendered();
-            rendered.Create(element.Origin.CurrentValue.Value);
+            rendered.Create(ElementsOrigin, element.Origin.CurrentValue.Value);
             _rendered[element] = rendered;
         }
     }

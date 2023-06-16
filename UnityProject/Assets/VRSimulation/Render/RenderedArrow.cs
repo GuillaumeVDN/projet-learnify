@@ -19,9 +19,10 @@ namespace VRSimulation.Render {
             Target = target;
         }
 
-        public void Create(Vector3 position) {
+        public void Create(Transform parent, Vector3 position) {
             _arrow = new GameObject("Arrow", typeof(LineRenderer));
-            _arrow.transform.position = position;
+            _arrow.transform.parent = parent;
+            _arrow.transform.localPosition = position;
             
             _renderer = _arrow.GetComponent<LineRenderer>();
             _renderer.positionCount = 5;  // 2 lines for the body and 3 vertices for the arrowhead

@@ -10,7 +10,7 @@ namespace VRSimulation.Render {
             Mesh = mesh;
         }
 
-        public void Create(Vector3 position) {
+        public void Create(Transform parent, Vector3 position) {
             throw new System.NotImplementedException();
         }
 

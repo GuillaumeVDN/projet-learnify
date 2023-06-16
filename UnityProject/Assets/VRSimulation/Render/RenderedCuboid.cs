@@ -9,14 +9,14 @@ namespace VRSimulation.Render {
         private GameObject _cube;  // active game object
 
         public RenderedCuboid(Vector3 dimensions) {
-            Debug.Log("???? RenderedCuboid constructor called with dimensions: " + dimensions);
             Dimensions = dimensions;
         }
         
-        public void Create(Vector3 position) {
+        public void Create(Transform parent, Vector3 position) {
             _cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _cube.transform.parent = parent;
+            _cube.transform.localPosition = position;
             _cube.transform.localScale = Dimensions;
-            _cube.transform.position = position;
         }
 
         public void Remove() {

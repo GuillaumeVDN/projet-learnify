@@ -12,10 +12,11 @@ namespace VRSimulation.Render {
             Radius = radius;
         }
 
-        public void Create(Vector3 position) {
+        public void Create(Transform parent, Vector3 position) {
             _sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            _sphere.transform.parent = parent;
+            _sphere.transform.localPosition = position;
             _sphere.transform.localScale = new(Radius, Radius, Radius);
-            _sphere.transform.position = position;
         }
 
         public void Remove() {
