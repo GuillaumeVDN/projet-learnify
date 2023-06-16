@@ -102,7 +102,7 @@ public class LoadData : MonoBehaviour
         {
             while (reader.Read())
             {
-                Simulation simulation = ScriptableObject.CreateInstance<Simulation>();
+                var simulation = ScriptableObject.CreateInstance<DatabaseSystem.ScriptableObjects.Simulation>();
                 simulation.Init(reader.GetInt32(0), reader.GetString(1), reader.GetInt32(2), reader.GetInt32(3));
                 UnityEditor.AssetDatabase.CreateAsset(simulation, "Assets/Data/Simulations/simulation" + simulation.idSimulation + ".asset");
             }
