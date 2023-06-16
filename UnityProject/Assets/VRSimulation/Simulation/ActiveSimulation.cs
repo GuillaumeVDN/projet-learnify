@@ -4,15 +4,15 @@ using UnityEngine.UI;
 using VRSimulation.Elements;
 using VRSimulation.Parameter;
 using VRSimulation.Render;
+using VRUI;
 
 namespace Simulation.Simulation {
     public class ActiveSimulation : MonoBehaviour {
 
-        /** The UI canvas */
         [SerializeField] private Canvas UI;
-        
-        /** The prefab for sliders */
-        [SerializeField] private GameObject SliderPrefab;
+        [SerializeField] private GameObject UIModalParamSliders;
+        [SerializeField] private float UIModalParamSlidersOffsetY = -50f;
+        [SerializeField] private GameObject UISliderPrefab;
 
         /** The working scene (initialized in subclass constructor) */
         protected VRSimulation vrSimulation;
@@ -21,30 +21,36 @@ namespace Simulation.Simulation {
         private Dictionary<Element, RenderedObject> _rendered = new();
         
         /** The generated sliders for ParamFloats */
-        private Dictionary<ParamFloat, Slider> _sliders = new();
+        private Dictionary<ParamFloat, ParamFloatSlider> _sliders = new();
 
         private void Start() {
             RenderAll();
             
             // spawn sliders for ParamFloats
-            foreach (var p in vrSimulation.Parameters) {
-                if (p is ParamFloat param) {
+            var floats = vrSimulation.Parameters
+                .ConvertAll(it => it is ParamFloat p ? p : null)
+                .FindAll(it => it != null && it.WhoCanChange.StudentCanChange());
+            
+            if (floats.Count == 0) {
+                Destroy(UIModalParamSliders);
+            } else {
+                var offset = 0f;
+                foreach (var param in floats) {
                     // spawn slider at correct position
                     var transformUI = UI.transform;
-                    var sliderObj = Instantiate(SliderPrefab, transformUI);
-                    sliderObj.transform.localScale = Vector3.one;
+                    var sliderObj = Instantiate(UISliderPrefab, transformUI);
+                    //sliderObj.transform.localScale = Vector3.one;
+                    sliderObj.transform.localPosition += new Vector3(0, offset, 0);
+                    offset += UIModalParamSlidersOffsetY;
                     
                     // setup slider and listener
                     var slider = sliderObj.GetComponent<Slider>();
-                    slider.onValueChanged.AddListener(value => {
-                        var clamped = Mathf.Clamp(value, param.MinValue, param.MaxValue);
-                        Debug.Log("Value changed to " + value + ", clamped " );
-                        param.CurrentValue.Value = value;
-                    });
-                    slider.value = param.CurrentValue.Value;
-                    _sliders[param] = slider;
+                    var paramSlider = new ParamFloatSlider(this, param, slider);
+                    paramSlider.Setup();
+                    _sliders[param] = paramSlider;
                 }
             }
+            Destroy(UISliderPrefab);
         }
 
         /** Renders all elements to the scene, removing existing ones */

@@ -45,4 +45,12 @@ namespace VRSimulation.Parameter {
         /** Neither the teacher and student can change the parameter */
         NOBODY,
     }
+
+    public static class AllowChangeMethods {
+        public static bool StudentCanChange(this AllowChange change) =>
+            change is AllowChange.EVERYONE or AllowChange.STUDENT;
+        
+        public static bool TeacherCanChange(this AllowChange change) =>
+            change is AllowChange.EVERYONE or AllowChange.TEACHER;
+    }
 }
