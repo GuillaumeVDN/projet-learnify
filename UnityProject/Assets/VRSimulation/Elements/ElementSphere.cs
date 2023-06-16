@@ -10,7 +10,7 @@ namespace VRSimulation.Elements {
         public ElementSphere(string name, ParamVector3 origin,
             ParamFloat radius
         ) : base(name, origin) {
-            Radius = radius;
+            Parameters.Add(Radius = radius);
         }
 
         public override RenderedObject BuildRendered() =>

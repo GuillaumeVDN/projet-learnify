@@ -12,12 +12,6 @@
         ) : base(name, defaultValue, whoCanChange) {
             MinValue = minValue;
             MaxValue = maxValue;
-
-            // if value is out of bounds after change, fix it
-            CurrentValue.OnChange += (_, value) => {
-                if (value < MinValue) CurrentValue.Value = MinValue;
-                else if (value > MaxValue) CurrentValue.Value = MaxValue;
-            };
         }
 
         public ParamFloat(float fixedValue) : this("<fixed param>", fixedValue, AllowChange.NOBODY) {

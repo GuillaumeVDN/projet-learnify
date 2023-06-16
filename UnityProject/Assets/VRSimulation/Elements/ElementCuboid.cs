@@ -17,9 +17,9 @@ namespace VRSimulation.Elements {
         public ElementCuboid(string name, ParamVector3 origin,
             ParamFloat dimensionX, ParamFloat dimensionY, ParamFloat dimensionZ
         ) : base(name, origin) {
-            DimensionX = dimensionX;
-            DimensionY = dimensionY;
-            DimensionZ = dimensionZ;
+            Parameters.Add(DimensionX = dimensionX);
+            Parameters.Add(DimensionY = dimensionY);
+            Parameters.Add(DimensionZ = dimensionZ);
         }
 
         public override RenderedObject BuildRendered() =>

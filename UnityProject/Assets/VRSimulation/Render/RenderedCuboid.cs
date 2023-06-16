@@ -9,6 +9,7 @@ namespace VRSimulation.Render {
         private GameObject _cube;  // active game object
 
         public RenderedCuboid(Vector3 dimensions) {
+            Debug.Log("???? RenderedCuboid constructor called with dimensions: " + dimensions);
             Dimensions = dimensions;
         }
         
@@ -20,7 +21,7 @@ namespace VRSimulation.Render {
 
         public void Remove() {
             if (_cube) {
-                GameObject.Destroy(_cube);
+                Object.Destroy(_cube);
                 _cube = null;
             }
         }

@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using VRSimulation.Elements;
 using VRSimulation.Parameter;
 using VRSimulation.Render;
-using VRUI;
 
 namespace Simulation.Simulation {
     public class ActiveSimulation : MonoBehaviour {
@@ -17,15 +19,11 @@ namespace Simulation.Simulation {
         /** The working scene (initialized in subclass constructor) */
         protected VRSimulation vrSimulation;
         
-        /** The currently rendered objects */
         private Dictionary<Element, RenderedObject> _rendered = new();
-        
-        /** The generated sliders for ParamFloats */
+        private HashSet<Element> _toRefresh = new();
         private Dictionary<ParamFloat, Slider> _sliders = new();
 
         private void Start() {
-            RenderAll();
-            
             // spawn sliders for ParamFloats
             var floats = vrSimulation.Parameters
                 .ConvertAll(it => it is ParamFloat p ? p : null)
@@ -53,35 +51,37 @@ namespace Simulation.Simulation {
                     sliderTextTitle.text = param.Name;
                     slider.minValue = param.MinValue;
                     slider.maxValue = param.MaxValue;
+                    slider.value = param.CurrentValue.Value;
                     
-                    // setup listener and set default value
-                    var dependingElements = vrSimulation.Elements
-                        .FindAll(it => it)
-                    
+                    // setup listener
+                    var dependingElements = vrSimulation.Elements.FindAll(it => it.Parameters.Contains(param));
                     slider.onValueChanged.AddListener(value => {
-                        Debug.Log("Value changed to " + value + " for " + _param.Name);
-                        
                         param.CurrentValue.Value = value;
                         sliderTextValue.text = value.ToString("F2");
-                        
-                        // TODO : render elements that have this param
+
+                        _toRefresh.AddRange(dependingElements);
                     });
-                    slider.value = param.CurrentValue.Value;
                     
                     _sliders[param] = slider;
                 }
             }
             Destroy(UISliderPrefab);
+            
+            // render all elements
+            RenderAll();
         }
 
-        /** Renders all elements to the scene, removing existing ones */
-        public void RenderAll() {
-            foreach (var element in vrSimulation.Elements)
+        private void Update() {
+            Render(_toRefresh);
+            _toRefresh.Clear();
+        }
+
+        private void RenderAll() => Render(vrSimulation.Elements);
+        private void Render(IEnumerable<Element> elements) {
+            foreach (var element in elements)
                 Render(element);
         }
-
-        /** Renders the given element to the scene, removing existing one */
-        public void Render(Element element) {
+        private void Render(Element element) {
             if (_rendered.TryGetValue(element, out var existing))
                 existing.Remove();
             

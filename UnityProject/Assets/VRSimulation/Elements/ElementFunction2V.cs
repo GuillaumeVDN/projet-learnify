@@ -27,13 +27,14 @@ namespace VRSimulation.Elements {
         public ElementFunction2V(string name, ParamVector3 origin,
             ParamFloat minX, ParamFloat maxX, ParamFloat minY, ParamFloat maxY, Dictionary<char, ParamFloat> functionParameters, string formula
         ) : base(name, origin) {
-            MinX = minX;
-            MaxX = maxX;
-            MinY = minY;
-            MaxY = maxY;
+            Parameters.Add(MinX = minX);
+            Parameters.Add(MaxX = maxX);
+            Parameters.Add(MinY = minY);
+            Parameters.Add(MaxY = maxY);
+            Parameters.AddRange((FunctionParameters = functionParameters).Values);
+            
             xWidth = MaxX.CurrentValue.Value - MinX.CurrentValue.Value;
             yWidth = MaxY.CurrentValue.Value - MinY.CurrentValue.Value;
-            FunctionParameters = functionParameters;
             Formula = formula;
         }
 

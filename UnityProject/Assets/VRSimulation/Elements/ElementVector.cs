@@ -11,7 +11,7 @@ namespace VRSimulation.Elements {
         public ElementVector(string name, ParamVector3 origin,
             ParamVector3 target
         ) : base(name, origin) {
-            Target = target;
+            Parameters.Add(Target = target);
         }
 
         public override RenderedObject BuildRendered() =>
