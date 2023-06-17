@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using Utils;
 using VRSimulation.Parameter;
 using VRSimulation.Render;
 
@@ -39,11 +40,7 @@ namespace VRSimulation.Elements {
         }
 
         public override RenderedObject BuildRendered() {
-            throw new System.NotImplementedException();
-        }
-
-        //Mesh generation
-        private void GenerateMesh() {
+            //Mesh generation
             Mesh mesh = new Mesh();
 
             // Calculate the step size between each vertex
@@ -91,25 +88,16 @@ namespace VRSimulation.Elements {
             // Recalculate the normals to ensure proper shading
             mesh.RecalculateNormals();
 
-            // Assign the generated mesh to the MeshFilter component
-            //meshFilter.mesh = mesh;
-            
-            //TODO: Add mesh to scene
-        }
+            RenderedMesh renderedMesh = new RenderedMesh(mesh);
 
+            return renderedMesh;
+        }
 
         private float CalculateFunction(float x, float y) {
-            /*
-            float radius = Mathf.Sqrt(x * x + y * y);
-            float z = Mathf.Sin(radius) / radius; // Example complex function
-
-            return z;*/
+            //TODO: Implement function parameters and x/y variables
             
-            // Define your mathematical function here
-            // For example, return Mathf.Sin(x) + Mathf.Cos(y);
-
-            return Mathf.Pow(x, 2); // Default function that returns zero, replace with your function
+            string str = Formula.Trim().ToLower();
+            return (float)new Calculation(str).Parse();
         }
-        
     }
 }
