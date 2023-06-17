@@ -68,8 +68,8 @@ namespace Utils {
             if (Eat('(')) {  // parentheses
                 x = ParseExpression();
                 Eat(')');
-            } else if ((ch >= '0' && ch <= '9') || ch == '.') {  // numbers
-                while ((ch >= '0' && ch <= '9') || ch == '.')
+            } else if ((ch >= '0' && ch <= '9') || ch == ',') {  // numbers
+                while ((ch >= '0' && ch <= '9') || ch == ',')
                     NextChar();
                 x = double.Parse(str.Substring(startPos, this.pos - startPos));
             } else if (ch >= 'a' && ch <= 'z') {  // functions
@@ -78,9 +78,9 @@ namespace Utils {
                 string func = str.Substring(startPos, this.pos - startPos);
                 x = ParseFactor();
                 if (func == "sqrt") x = Math.Sqrt(x);
-                else if (func == "sin") x = Math.Sin(DegToRad(x));
-                else if (func == "cos") x = Math.Cos(DegToRad(x));
-                else if (func == "tan") x = Math.Tan(DegToRad(x));
+                else if (func == "sin") x = Math.Sin(x);
+                else if (func == "cos") x = Math.Cos(x);
+                else if (func == "tan") x = Math.Tan(x);
                 else if (func == "ln") x = Math.Log(x);
                 else if (func == "log") x = Math.Log10(x);
                 else if (func == "ceil") x = Math.Ceiling(x);
