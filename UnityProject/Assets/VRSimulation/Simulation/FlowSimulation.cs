@@ -3,13 +3,13 @@ using JetBrains.Annotations;
 using VRSimulation.Elements;
 using VRSimulation.Parameter;
 
-namespace Simulation.Simulation {
+namespace VRSimulation {
     /** A scene with parameters, elements and an execution flow */
-    public class FlowVRSimulation : VRSimulation {
+    public class FlowSimulation : Simulation {
         /** The steps of this scene's execution flow */
         public readonly List<Step> Steps;
         
-        public FlowVRSimulation(string name, List<IParam> parameters, List<Element> elements,
+        public FlowSimulation(string name, List<IParam> parameters, List<Element> elements,
             List<Step> steps
         ) : base(name, parameters, elements) {
             Steps = steps;

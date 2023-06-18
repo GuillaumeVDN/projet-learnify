@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using VRSimulation;
 using VRSimulation.Elements;
 using VRSimulation.Parameter;
 
-namespace Simulation.Simulation {
+namespace VRSimulation {
     /** A scene with parameters, elements, an execution flow and validation */
-    public class Exercise : FlowVRSimulation {
+    public class Exercise : FlowSimulation {
         /** @return True if this exercise is correct in its current state, False otherwise */
         public Func<bool> Validate;
         

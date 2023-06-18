@@ -68,14 +68,14 @@ namespace Utils {
             if (Eat('(')) {  // parentheses
                 x = ParseExpression();
                 Eat(')');
-            } else if ((ch >= '0' && ch <= '9') || ch == ',') {  // numbers
-                while ((ch >= '0' && ch <= '9') || ch == ',')
+            } else if ((ch >= '0' && ch <= '9') || ch is ',' or '.') {  // numbers
+                while ((ch >= '0' && ch <= '9') || ch is ',' or '.')
                     NextChar();
-                x = double.Parse(str.Substring(startPos, this.pos - startPos));
+                x = double.Parse(str.Substring(startPos, pos - startPos));
             } else if (ch >= 'a' && ch <= 'z') {  // functions
                 while (ch >= 'a' && ch <= 'z')
                     NextChar();
-                string func = str.Substring(startPos, this.pos - startPos);
+                string func = str.Substring(startPos, pos - startPos);
                 x = ParseFactor();
                 if (func == "sqrt") x = Math.Sqrt(x);
                 else if (func == "sin") x = Math.Sin(x);
@@ -95,10 +95,5 @@ namespace Utils {
                 x = Math.Pow(x, ParseFactor()); // exponentiation
             return x;
         }
-
-        private double DegToRad(double degrees) {
-            return degrees * (Math.PI / 180);
-        }
     }
 }
-
