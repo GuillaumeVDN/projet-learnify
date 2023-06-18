@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using Utils;
 using VRSimulation.Parameter;
 using VRSimulation.Render;
 
@@ -36,14 +37,20 @@ namespace VRSimulation.Elements {
             xWidth = MaxX.CurrentValue.Value - MinX.CurrentValue.Value;
             yWidth = MaxY.CurrentValue.Value - MinY.CurrentValue.Value;
             Formula = formula;
+            
+            //Replacing parameter chars with float values in formula
+            foreach (KeyValuePair<char, ParamFloat> entry in FunctionParameters) {
+                if (entry.Value.CurrentValue.ToString().Contains("E")) {
+                    Formula = Formula.Replace(entry.Key.ToString(), "0");
+                }
+                else {
+                    Formula = Formula.Replace(entry.Key.ToString(), entry.Value.CurrentValue.ToString());
+                }
+            }
         }
 
         public override RenderedObject BuildRendered() {
-            throw new System.NotImplementedException();
-        }
-
-        //Mesh generation
-        private void GenerateMesh() {
+            //Mesh generation
             Mesh mesh = new Mesh();
 
             // Calculate the step size between each vertex
@@ -65,21 +72,24 @@ namespace VRSimulation.Elements {
                 {
                     float xPos = (x * xStepSize) - (xWidth / 2f);
                     float yPos = (y * yStepSize) - (yWidth / 2f);
-                    float zPos = CalculateFunction(xPos, yPos); // Calculate the z-coordinate based on your mathematical function
+                    Debug.Log("x = " + xPos + ", y = " + yPos);
+                    float zPos = CalculateFunction(xPos, yPos); // Calculate the z-coordinate based on the mathematical function
 
-                    vertices[x * (resolution + 1) + y] = new Vector3(xPos, zPos, yPos);
+                    if (x * (resolution + 1) + y < vertices.Length) {
+                        vertices[x * (resolution + 1) + y] = new Vector3(xPos, zPos, yPos);
 
-                    if (x < resolution && y < resolution)
-                    {
-                        triangles[triangleIndex] = x * (resolution + 1) + y;
-                        triangles[triangleIndex + 1] = (x + 1) * (resolution + 1) + y;
-                        triangles[triangleIndex + 2] = x * (resolution + 1) + y + 1;
+                        if (x < resolution && y < resolution)
+                        {
+                            triangles[triangleIndex] = x * (resolution + 1) + y;
+                            triangles[triangleIndex + 1] = (x + 1) * (resolution + 1) + y;
+                            triangles[triangleIndex + 2] = x * (resolution + 1) + y + 1;
 
-                        triangles[triangleIndex + 3] = (x + 1) * (resolution + 1) + y;
-                        triangles[triangleIndex + 4] = (x + 1) * (resolution + 1) + y + 1;
-                        triangles[triangleIndex + 5] = x * (resolution + 1) + y + 1;
+                            triangles[triangleIndex + 3] = (x + 1) * (resolution + 1) + y;
+                            triangles[triangleIndex + 4] = (x + 1) * (resolution + 1) + y + 1;
+                            triangles[triangleIndex + 5] = x * (resolution + 1) + y + 1;
 
-                        triangleIndex += 6;
+                            triangleIndex += 6;
+                        }
                     }
                 }
             }
@@ -91,25 +101,31 @@ namespace VRSimulation.Elements {
             // Recalculate the normals to ensure proper shading
             mesh.RecalculateNormals();
 
-            // Assign the generated mesh to the MeshFilter component
-            //meshFilter.mesh = mesh;
-            
-            //TODO: Add mesh to scene
-        }
+            RenderedMesh renderedMesh = new RenderedMesh(mesh);
 
+            return renderedMesh;
+        }
 
         private float CalculateFunction(float x, float y) {
-            /*
-            float radius = Mathf.Sqrt(x * x + y * y);
-            float z = Mathf.Sin(radius) / radius; // Example complex function
-
-            return z;*/
+            //Create local formula to replace x and y with their values
+            string str = Formula.Trim().ToLower();
             
-            // Define your mathematical function here
-            // For example, return Mathf.Sin(x) + Mathf.Cos(y);
+            //Replace x and y with their values
+            if (x.ToString().Contains("E")) {
+                str = str.Replace("x", "0");
+            }
+            else {
+                str = str.Replace("x", x.ToString());
+            }
+            if (y.ToString().Contains("E")) {
+                str = str.Replace("y", "0");
+            }
+            else {
+                str = str.Replace("y", y.ToString());
+            }
 
-            return Mathf.Pow(x, 2); // Default function that returns zero, replace with your function
+            //Calculate the formula
+            return (float)new Calculation(str).Parse();
         }
-        
     }
 }
