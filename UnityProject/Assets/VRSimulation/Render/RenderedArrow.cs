@@ -17,21 +17,19 @@ namespace VRSimulation.Render {
         }
 
         public void Create(Transform parent, Vector3 position) {
-            var obj = new GameObject();
-            obj.transform.parent = parent;
-            
-            // head
-            var head = Object.Instantiate(VRSettingsManager.INST.ArrowHeadPrefab, obj.transform);
-            head.transform.localPosition = position + Target;
+            _arrow = new GameObject("Arrow");
+            _arrow.transform.parent = parent;
 
-            // body
-            var body = Object.Instantiate(VRSettingsManager.INST.ArrowBodyPrefab, obj.transform);
-            body.transform.localPosition = position + Origin;
-            
-            var distance = Vector3.Distance(Origin, Target);
-            var scale = body.transform.localScale;
-            scale.z = distance;
-            body.transform.localScale = scale;
+            var origin = parent.TransformPoint(Origin);
+            var target = parent.TransformPoint(Target);
+            var direction = target - origin;
+
+            var body = Object.Instantiate(VRSettingsManager.INST.ArrowBodyPrefab, origin, Quaternion.LookRotation(direction), _arrow.transform);
+            var head = Object.Instantiate(VRSettingsManager.INST.ArrowHeadPrefab, target, Quaternion.LookRotation(direction), _arrow.transform);
+
+            var localScale = body.transform.localScale;
+            localScale = new Vector3(localScale.x, localScale.y, direction.magnitude * 0.5f);
+            body.transform.localScale = localScale;
         }
         
         public void Remove() {

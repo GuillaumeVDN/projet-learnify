@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using VRSimulation;
 using VRSimulation.Elements;
 using VRSimulation.Parameter;
 using VRSimulation.Render;
@@ -10,8 +12,7 @@ using VRSimulation.Render;
 namespace Simulation.Simulation {
     public class ActiveSimulation : MonoBehaviour {
 
-        /** The working scene (initialized in subclass constructor) */
-        protected VRSimulation vrSimulation;
+        private VRSimulation vrSimulation;
         
         private readonly Dictionary<Element, RenderedObject> _rendered = new();
         private readonly HashSet<Element> _toRefresh = new();
@@ -19,6 +20,8 @@ namespace Simulation.Simulation {
         private readonly Dictionary<ParamVector3, Action> _vectorTargets = new();
 
         private void Start() {
+            vrSimulation = VRSimulationList.SimulationBuilders[(int) VRSettingsManager.INST.ActiveSimulation]();
+            
             // spawn sliders for ParamFloats
             var floats = vrSimulation.Parameters
                 .ConvertAll(it => it is ParamFloat p ? p : null)

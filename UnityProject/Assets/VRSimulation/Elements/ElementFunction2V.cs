@@ -41,52 +41,50 @@ namespace VRSimulation.Elements {
 
         public override RenderedObject BuildRendered() {
             var mesh = new Mesh();
-            
+
             // replace parameter chars with float values in formula
             var formula = Formula;
             foreach (var (param, value) in FunctionParameters)
                 formula = Formula.Replace(param.ToString(), value.CurrentValue.Value.ToString("F"));
 
-            // Calculate the step size between each vertex
+            // calculate the step size between each vertex
             float xStepSize = xWidth / resolution;
             float yStepSize = yWidth / resolution;
 
-            // Calculate the number of vertices needed
+            // calculate the number of vertices needed
             int vertexCount = (resolution + 1) * (resolution + 1);
             var vertices = new Vector3[vertexCount];
             var triangles = new int[resolution * resolution * 6];
 
-            // Generate the vertices and triangles
+            // generate the vertices and triangles
             int triangleIndex = 0;
-            for (int x = (int) MinX.CurrentValue.Value; x <= resolution + xWidth; x++) {
-                for (int y = (int) MinY.CurrentValue.Value; y <= resolution + yWidth; y++) {
-                    float xPos = (x * xStepSize) - (xWidth / 2f);
-                    float yPos = (y * yStepSize) - (yWidth / 2f);
+            for (int x = 0; x <= resolution; x++) {
+                for (int y = 0; y <= resolution; y++) {
+                    float xPos = ((float)x / resolution) * (MaxX.CurrentValue.Value - MinX.CurrentValue.Value) + MinX.CurrentValue.Value;
+                    float yPos = ((float)y / resolution) * (MaxY.CurrentValue.Value - MinY.CurrentValue.Value) + MinY.CurrentValue.Value;
                     float zPos = CalculateFunction(formula, xPos, yPos);  // calculate the z-coordinate based on the mathematical function
 
-                    if (x * (resolution + 1) + y < vertices.Length) {
-                        vertices[x * (resolution + 1) + y] = new Vector3(xPos, zPos, yPos);
+                    vertices[x * (resolution + 1) + y] = new Vector3(xPos, zPos, yPos);
 
-                        if (x < resolution && y < resolution) {
-                            triangles[triangleIndex] = x * (resolution + 1) + y;
-                            triangles[triangleIndex + 1] = x * (resolution + 1) + y + 1;
-                            triangles[triangleIndex + 2] = (x + 1) * (resolution + 1) + y;
+                    if (x < resolution && y < resolution) {
+                        triangles[triangleIndex] = x * (resolution + 1) + y;
+                        triangles[triangleIndex + 1] = x * (resolution + 1) + y + 1;
+                        triangles[triangleIndex + 2] = (x + 1) * (resolution + 1) + y;
 
-                            triangles[triangleIndex + 3] = (x + 1) * (resolution + 1) + y;
-                            triangles[triangleIndex + 4] = x * (resolution + 1) + y + 1;
-                            triangles[triangleIndex + 5] = (x + 1) * (resolution + 1) + y + 1;
+                        triangles[triangleIndex + 3] = (x + 1) * (resolution + 1) + y;
+                        triangles[triangleIndex + 4] = x * (resolution + 1) + y + 1;
+                        triangles[triangleIndex + 5] = (x + 1) * (resolution + 1) + y + 1;
 
-                            triangleIndex += 6;
-                        }
+                        triangleIndex += 6;
                     }
                 }
             }
 
-            // Assign the vertices and triangles to the mesh
+            // assign the vertices and triangles to the mesh
             mesh.vertices = vertices;
             mesh.triangles = triangles;
 
-            // Recalculate the normals to ensure proper shading
+            // recalculate the normals to ensure proper shading
             mesh.RecalculateNormals();
 
             return new RenderedMesh(mesh);

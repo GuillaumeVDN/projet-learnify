@@ -91,8 +91,11 @@ namespace Utils {
             } else {
                 throw new Exception("When parsing expression '" + str + "', unexpected character : '" + (char)ch + "'");
             }
-            if (Eat('^'))
-                x = Math.Pow(x, ParseFactor()); // exponentiation
+            if (Eat('^')) {
+                var fact = ParseFactor();
+                Debug.Log("fact: " + fact + " x: " + x + " x^fact: " + Math.Pow(x, fact));
+                x = Math.Pow(x, fact); // exponentiation
+            }
             return x;
         }
 

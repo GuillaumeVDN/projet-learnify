@@ -154,6 +154,7 @@ Transform:
   - {fileID: 675902726}
   - {fileID: 4015128327532417090}
   - {fileID: 4134505311238009588}
+  - {fileID: 5754106036126298680}
   m_Father: {fileID: 2101490381}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -708,6 +709,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b291fdcd2fd4e4b47995efc3379d0597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ActiveSimulation: 0
   ElementsContainer: {fileID: 1605890939}
   ArrowTargetGrabPrefab: {fileID: 3413592439594546056}
   ArrowHeadPrefab: {fileID: 323202974184718712, guid: d511920b0a542764781868e6eb1c90c3, type: 3}
@@ -726,58 +728,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1047521963}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23853f4b3fa54b35bfe5dd7c7343565f, type: 3}
+  m_Script: {fileID: 11500000, guid: c2dc79c98fe545cbb12c6b834a898c9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1143398450
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1143398452}
-  - component: {fileID: 1143398451}
-  m_Layer: 0
-  m_Name: MeshGeneratorTest
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1143398451
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1143398450}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6569df96c2bee4e4b9478d35283ad5f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  formula: cos(x) + sin(y)
-  MinX: -10
-  MaxX: 10
-  MinY: -10
-  MaxY: 10
---- !u!4 &1143398452
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1143398450}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -1.394}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 3
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1404972191
 GameObject:
   m_ObjectHideFlags: 0
@@ -2579,7 +2532,7 @@ GameObject:
   - component: {fileID: 7235930661251468882}
   - component: {fileID: 7235930661251468883}
   m_Layer: 6
-  m_Name: ArrowGrabPrefab
+  m_Name: _ArrowGrabPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3547,12 +3500,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3413592439594546056}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -2.081, z: 0}
+  m_LocalPosition: {x: 0, y: -2.0810003, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_Father: {fileID: 116408571}
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5801412846804054804
 MonoBehaviour:
@@ -5791,7 +5744,7 @@ GameObject:
   - component: {fileID: 8969571752683476798}
   - component: {fileID: 8969571752683476799}
   m_Layer: 5
-  m_Name: VRSliderPrefab
+  m_Name: _VRSliderPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
