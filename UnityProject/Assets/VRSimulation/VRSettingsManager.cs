@@ -12,11 +12,19 @@ public class VRSettingsManager : MonoBehaviour {
 
     [Header("Elements")]
     [SerializeField] public Transform ElementsContainer;
+    
+    [Space(10)]
     [SerializeField] public GameObject ArrowTargetGrabPrefab;
-    [SerializeField] public GameObject ArrowPrefab;
-        
+    [SerializeField] public GameObject ArrowHeadPrefab;
+    [SerializeField] public GameObject ArrowBodyPrefab;
+    
+    [Space(10)]
+    [SerializeField] public Material MaterialRenderedMesh;
+
     [Header("UI")]
     [SerializeField] public Canvas UI;
+    
+    [Space(10)]
     [SerializeField] public GameObject UIModalParamSliders;
     [SerializeField] public float UIModalParamSlidersOffsetY = -50f;
     [SerializeField] public GameObject UISliderPrefab;

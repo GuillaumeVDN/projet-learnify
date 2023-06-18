@@ -1,4 +1,3 @@
-using UnityEditor.SceneTemplate;
 using UnityEngine;
 
 namespace VRSimulation.Render {
@@ -7,32 +6,24 @@ namespace VRSimulation.Render {
         /** The mesh to render */
         public readonly Mesh Mesh;
 
+        private GameObject _container;
+
         public RenderedMesh(Mesh mesh) {
             Mesh = mesh;
         }
 
-        public void Create(Vector3 position) {
-            /** Implemented to test Mesh generation, feel free to change this */
+        public void Create(Transform parent, Vector3 position) {
+            _container = new GameObject("Mesh", typeof(MeshFilter), typeof(MeshRenderer));
+            _container.transform.parent = parent;
+            _container.transform.localPosition = position;
             
-            // Create gameobject that will render mesh
-            GameObject obj = new GameObject();
-            obj.transform.position = position;
-            
-            //Add mesh filter and renderer
-            obj.AddComponent<MeshFilter>().mesh = Mesh;
-            obj.AddComponent<MeshRenderer>();
-            
-            //Add material
-            Material mat = new Material(Shader.Find("Standard"));
-            
-            //Make material two sided (fancy shader I made to make mesh two sided (not really it's more complicated))
-            mat.shader = Shader.Find("Unlit/TwoSided");
-            
-            obj.GetComponent<Renderer>().material = mat;
+            _container.GetComponent<MeshFilter>().mesh = Mesh;
+            _container.GetComponent<Renderer>().material = VRSettingsManager.INST.MaterialRenderedMesh;
         }
  
         public void Remove() {
-            throw new System.NotImplementedException();
+            if (_container)
+                Object.Destroy(_container);
         }
     }
 }

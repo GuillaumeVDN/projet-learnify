@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using VRSimulation.Elements;
@@ -25,10 +24,6 @@ public class TestElementFunction2V : MonoBehaviour {
 
         RenderedObject renderedObject = elementFunction2V.BuildRendered();
 
-        renderedObject.Create(Vector3.zero);
-    }
-    
-    void Update() {
-        
+        renderedObject.Create(new GameObject("Container").transform, Vector3.zero);
     }
 }

@@ -31,7 +31,7 @@ Shader "Unlit/TwoSided" {
             }
 
             fixed4 frag(v2f i) : SV_Target {
-                return fixed4(1, 1, 1, 1); // Set the fragment color to white
+                return fixed4(0, .75, 1, 1);
             }
             ENDCG
         }
