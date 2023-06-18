@@ -4,15 +4,14 @@ using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using VRSimulation;
 using VRSimulation.Elements;
 using VRSimulation.Parameter;
 using VRSimulation.Render;
 
-namespace Simulation.Simulation {
+namespace VRSimulation {
     public class ActiveSimulation : MonoBehaviour {
 
-        private VRSimulation vrSimulation;
+        private Simulation vrSimulation;
         
         private readonly Dictionary<Element, RenderedObject> _rendered = new();
         private readonly HashSet<Element> _toRefresh = new();

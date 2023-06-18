@@ -19,14 +19,13 @@ namespace VRSimulation.Elements {
         public readonly Dictionary<char, ParamFloat> FunctionParameters;
         
         /** The formula used to compute this function */
-        public readonly string Formula;
+        public readonly ParamString Formula;
         
-        private readonly float xWidth;
-        private readonly float yWidth;
-        public const int resolution = 50;
+        /** The resolution of this function display */
+        public readonly ParamFloat Resolution;
 
         public ElementFunction2V(string name, ParamVector3 origin,
-            ParamFloat minX, ParamFloat maxX, ParamFloat minY, ParamFloat maxY, Dictionary<char, ParamFloat> functionParameters, string formula
+            ParamFloat minX, ParamFloat maxX, ParamFloat minY, ParamFloat maxY, Dictionary<char, ParamFloat> functionParameters, ParamString formula, ParamFloat resolution
         ) : base(name, origin) {
             Parameters.Add(MinX = minX);
             Parameters.Add(MaxX = maxX);
@@ -34,24 +33,20 @@ namespace VRSimulation.Elements {
             Parameters.Add(MaxY = maxY);
             Parameters.AddRange((FunctionParameters = functionParameters).Values);
             
-            xWidth = MaxX.CurrentValue.Value - MinX.CurrentValue.Value;
-            yWidth = MaxY.CurrentValue.Value - MinY.CurrentValue.Value;
             Formula = formula;
+            Resolution = resolution;
         }
 
         public override RenderedObject BuildRendered() {
             var mesh = new Mesh();
 
             // replace parameter chars with float values in formula
-            var formula = Formula;
+            var formula = Formula.CurrentValue.Value;
             foreach (var (param, value) in FunctionParameters)
-                formula = Formula.Replace(param.ToString(), value.CurrentValue.Value.ToString("F"));
-
-            // calculate the step size between each vertex
-            float xStepSize = xWidth / resolution;
-            float yStepSize = yWidth / resolution;
+                formula = formula.Replace(param.ToString(), value.CurrentValue.Value.ToString("F"));
 
             // calculate the number of vertices needed
+            int resolution = (int) Resolution.CurrentValue.Value;
             int vertexCount = (resolution + 1) * (resolution + 1);
             var vertices = new Vector3[vertexCount];
             var triangles = new int[resolution * resolution * 6];

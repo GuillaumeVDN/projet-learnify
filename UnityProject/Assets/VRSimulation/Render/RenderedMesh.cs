@@ -16,6 +16,7 @@ namespace VRSimulation.Render {
             _container = new GameObject("Mesh", typeof(MeshFilter), typeof(MeshRenderer));
             _container.transform.parent = parent;
             _container.transform.localPosition = position;
+            _container.transform.localScale = new(.1f, .1f, .1f);
             
             _container.GetComponent<MeshFilter>().mesh = Mesh;
             _container.GetComponent<Renderer>().material = VRSettingsManager.INST.MaterialRenderedMesh;
