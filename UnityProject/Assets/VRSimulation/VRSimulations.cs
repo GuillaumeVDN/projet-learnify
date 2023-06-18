@@ -49,7 +49,7 @@ namespace VRSimulation {
                 var paramMinY = new ParamFloat("Min Y", -10f, minValue: -25f, maxValue: 25f);
                 var paramMaxY = new ParamFloat("Max Y", 10f, minValue: -25f, maxValue: 25f);
                 var paramT = new ParamFloat("t", 0f, minValue: 0f, maxValue: 10f);
-                var paramFormula = new ParamString("Formule", "x^2");
+                var paramFormula = new ParamString("Formule", "cos(x + t) + sin(y + t)");
                 var paramResolution = new ParamFloat("Résolution", 100f, minValue: 10f, maxValue: 250f);
 
                 var elemFunction = new ElementFunction2V("Fonction", paramFunctionOrigin,

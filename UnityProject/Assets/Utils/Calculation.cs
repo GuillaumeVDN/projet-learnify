@@ -71,11 +71,11 @@ namespace Utils {
             } else if ((ch >= '0' && ch <= '9') || ch is ',' or '.') {  // numbers
                 while ((ch >= '0' && ch <= '9') || ch is ',' or '.')
                     NextChar();
-                x = double.Parse(str.Substring(startPos, this.pos - startPos));
+                x = double.Parse(str.Substring(startPos, pos - startPos));
             } else if (ch >= 'a' && ch <= 'z') {  // functions
                 while (ch >= 'a' && ch <= 'z')
                     NextChar();
-                string func = str.Substring(startPos, this.pos - startPos);
+                string func = str.Substring(startPos, pos - startPos);
                 x = ParseFactor();
                 if (func == "sqrt") x = Math.Sqrt(x);
                 else if (func == "sin") x = Math.Sin(x);
@@ -91,17 +91,9 @@ namespace Utils {
             } else {
                 throw new Exception("When parsing expression '" + str + "', unexpected character : '" + (char)ch + "'");
             }
-            if (Eat('^')) {
-                var fact = ParseFactor();
-                Debug.Log("fact: " + fact + " x: " + x + " x^fact: " + Math.Pow(x, fact));
-                x = Math.Pow(x, fact); // exponentiation
-            }
+            if (Eat('^'))
+                x = Math.Pow(x, ParseFactor()); // exponentiation
             return x;
-        }
-
-        private double DegToRad(double degrees) {
-            return degrees * (Math.PI / 180);
         }
     }
 }
-
