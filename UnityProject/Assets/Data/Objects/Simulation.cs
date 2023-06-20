@@ -21,6 +21,7 @@ namespace Data.Objects {
             UIOpenPageCommand = new UIDelegateCommand(_ => {
                 VRSettingsManager.INST.ActiveSimulation = (VRSimulationEnum) IdSimulation;
                 VRSimulationManager.INST.ResetSimulation();
+                PageRoot.INST.ShownSimulation = this;
                 PageRoot.INST.CommandSimulationPage.Execute(null);
             });
         }

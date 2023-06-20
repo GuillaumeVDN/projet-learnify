@@ -42,7 +42,7 @@
                             <Image Source="Images/back-arrow2.png" />
                         </Button>
                         <Border CornerRadius="8" Background="Transparent" Margin="0" Padding="0" DockPanel.Dock="Left">
-                            <TextBlock Text="Simulation X" FontSize="20" FontWeight="Bold" TextAlignment="Left"
+                            <TextBlock x:Name="Breadcrumb" Text="Simulation" FontSize="20" FontWeight="Bold" TextAlignment="Left"
                                        Margin="8,8,0,5" Foreground="#2A2E88" />
                         </Border>
                         <ToggleButton x:Name="sauvegarde" Height="30" Width="50" HorizontalAlignment="Left"
@@ -122,7 +122,7 @@
                             </DockPanel>
                         </Border>
                     </DockPanel>
-                    
+
                     <Border Background="#8ABEE1" CornerRadius="8">
                     </Border>
                 </DockPanel>

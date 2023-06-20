@@ -56,7 +56,7 @@
                      <Border Background="white" CornerRadius="8">
                          <DockPanel DockPanel.Dock="Left" LastChildFill="False">
                              <Border CornerRadius="8" Background="#0F70B7" Margin="0" Padding="0" DockPanel.Dock="Top">
-                                 <TextBlock Text="Niveaux" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="white" />
+                                 <TextBlock Text="Sujets" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="white" />
                              </Border>
                              
                              <ItemsControl ItemsSource="{Binding ShownSubjects}">

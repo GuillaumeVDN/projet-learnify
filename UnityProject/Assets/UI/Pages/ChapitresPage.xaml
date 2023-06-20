@@ -50,7 +50,7 @@
                              <TextBox noesis:Text.Placeholder="Rechercher....." Margin="0,0,0,10" Background="#FFAE00" Foreground="white"/>
                          </Border>
                          <Border Margin="4" Padding="0" DockPanel.Dock="Left">
-                             <TextBlock Text="Espace chapitre x" FontSize="20" FontWeight="Bold" TextAlignment="Left" Margin="0,15,0,5" Foreground="#2A2E88" />
+                             <TextBlock x:Name="Breadcrumb" Text="Chapitres" FontSize="20" FontWeight="Bold" TextAlignment="Left" Margin="0,15,0,5" Foreground="#2A2E88" />
                          </Border>
                      </DockPanel>
                      <Border Background="white" CornerRadius="8">

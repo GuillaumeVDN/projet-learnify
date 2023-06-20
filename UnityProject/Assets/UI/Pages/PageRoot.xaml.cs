@@ -20,6 +20,11 @@ namespace UI {
         private UserControl SimulationsPageInstance;
         private UserControl SimulationPageInstance;
 
+        private TextBlock ThemesBreadcrumb;
+        private TextBlock ChaptersBreadcrumb;
+        private TextBlock SimulationsBreadcrumb;
+        private TextBlock SimulationBreadcrumb;
+
         public ICommand CommandLoginPage { get; }
         public ICommand CommandSubjectsPage { get; }
         public ICommand CommandThemesPage { get; }
@@ -36,6 +41,7 @@ namespace UI {
         public ObservableCollection<Chapter> ShownChapters { get; } = new();
         public Chapter ShownChapter { get; set; }
         public ObservableCollection<Simulation> ShownSimulations { get; } = new();
+        public Simulation ShownSimulation { get; set; }
 
         public PageRoot() {
             _instance = this;
@@ -50,6 +56,11 @@ namespace UI {
             SimulationsPageInstance = (UserControl) FindName("SimulationsPageInstance");
             SimulationPageInstance = (UserControl) FindName("SimulationPageInstance");
 
+            ThemesBreadcrumb = (TextBlock) ThemesPageInstance.FindName("Breadcrumb");
+            ChaptersBreadcrumb = (TextBlock) ChapitresPageInstance.FindName("Breadcrumb");
+            SimulationsBreadcrumb = (TextBlock) SimulationsPageInstance.FindName("Breadcrumb");
+            SimulationBreadcrumb = (TextBlock) SimulationPageInstance.FindName("Breadcrumb");
+            
             CommandLoginPage = new UIDelegateCommand(_ => SetActivePage(LoginPageInstance));
             CommandSubjectsPage = new UIDelegateCommand(_ => SetActivePage(SubjectsPageInstance));
             CommandThemesPage = new UIDelegateCommand(_ => SetActivePage(ThemesPageInstance));
@@ -71,6 +82,11 @@ namespace UI {
             page.Visibility = Visibility.Visible;
             
             VRSettingsManager.INST.StudentPOV.enabled = SimulationPageInstance.Visibility == Visibility.Visible;
+
+            ThemesBreadcrumb.Text = ShownSubject?.SubjectName;
+            ChaptersBreadcrumb.Text = ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName;
+            SimulationsBreadcrumb.Text = ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName + " > " + ShownChapter?.ChapterName;
+            SimulationBreadcrumb.Text = ShownSimulation?.SimulationName;
         }
 
         public void RefreshTree() {
