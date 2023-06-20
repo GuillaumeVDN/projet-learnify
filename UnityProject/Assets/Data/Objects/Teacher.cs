@@ -1,27 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using System;
 
-namespace DatabaseSystem.ScriptableObjects
-{
-    public class Teacher : ScriptableObject
-    {
-        public int idTeacher;
-        public string firstName;
-        public string lastName;
-        public bool active;
-        public DateTime usageTime;
-        public int idInstitution;
+namespace Data.Objects {
+    public class Teacher {
+        public readonly int IdTeacher;
+        public readonly string FirstName;
+        public readonly string LastName;
+        public readonly bool IsActive;
+        public readonly DateTime UsageTime;
+        public readonly int IdInstitution;
 
-        public void Init(int _idTeacher, string _firstName, string _lastName, bool _active, DateTime _usageTime, int _idInstitution)
-        {
-            idTeacher = _idTeacher;
-            firstName = _firstName;
-            lastName = _lastName;
-            active = _active;
-            usageTime = _usageTime;
-            idInstitution = _idInstitution;
+        public Teacher(int idTeacher, string firstName, string lastName, bool isActive, DateTime usageTime, int idInstitution) {
+            IdTeacher = idTeacher;
+            FirstName = firstName;
+            LastName = lastName;
+            IsActive = isActive;
+            UsageTime = usageTime;
+            IdInstitution = idInstitution;
         }
     }
 }

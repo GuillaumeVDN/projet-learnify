@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Data;
 using System.Data.SqlClient;
-using DatabaseSystem.ScriptableObjects;
 
 public class LoadData : MonoBehaviour
 {
-    public int idTeacher = 0;
+    // TODO : adapt to new classes system
+    
+    /*public int idTeacher = 0;
     public Connection connection;
     private string teacherRequest = "SELECT * FROM teacher WHERE idteacher = ";
     private string subjectRequest = "SELECT s.idsubject, s.name FROM subject s INNER JOIN teacher_subject ts ON s.idsubject = ts.idsubject WHERE ts.idteacher = ";
@@ -120,5 +121,5 @@ public class LoadData : MonoBehaviour
                 UnityEditor.AssetDatabase.CreateAsset(theme, "Assets/Data/Themes/theme" + theme.idTheme + ".asset");
             }
         }
-    }
+    }*/
 }

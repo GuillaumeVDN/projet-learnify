@@ -1,19 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using System;
 
-namespace DatabaseSystem.ScriptableObjects
-{
-    public class Subject : ScriptableObject
-    {
-        public int idSubject;
-        public string subjectName;
+namespace Data.Objects {
+    public class Subject {
+        public readonly int IdSubject;
+        public readonly string SubjectName;
 
-        public void Init(int _idSubject, string _subjectName)
-        {
-            idSubject = _idSubject;
-            subjectName = _subjectName;
+        public Subject(int _idSubject, string _subjectName) {
+            IdSubject = _idSubject;
+            SubjectName = _subjectName;
         }
     }
 }

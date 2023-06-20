@@ -1,27 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using System;
 
-namespace DatabaseSystem.ScriptableObjects
-{
-    public class Log : ScriptableObject
-    {
-        public int idLog;
-        public int idTeacher;
-        public int idSimulation;
-        public DateTime startTime;
-        public DateTime endTime;
-        public string note;
+namespace Data.Objects {
+    public class Log {
+        public readonly int IdLog;
+        public readonly int IdTeacher;
+        public readonly int IdSimulation;
+        public readonly DateTime StartTime;
+        public readonly DateTime EndTime;
+        public readonly string Note;
 
-        public void Init(int _idLog, int _idTeacher, int _idSimulation, DateTime _startTime, DateTime _endTime, string _note)
-        {
-            idLog = _idLog;
-            idTeacher = _idTeacher;
-            idSimulation = _idSimulation;
-            startTime = _startTime;
-            endTime = _endTime;
-            note = _note;
+        public Log(int idLog, int idTeacher, int idSimulation, DateTime startTime, DateTime endTime, string note) {
+            IdLog = idLog;
+            IdTeacher = idTeacher;
+            IdSimulation = idSimulation;
+            StartTime = startTime;
+            EndTime = endTime;
+            Note = note;
         }
     }
 }

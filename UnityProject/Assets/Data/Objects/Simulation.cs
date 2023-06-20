@@ -1,23 +1,15 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using System;
+namespace Data.Objects {
+    public class Simulation {
+        public readonly int IdSimulation;
+        public readonly string SimulationName;
+        public readonly int IdChapter;
+        public readonly int Type;
 
-namespace DatabaseSystem.ScriptableObjects
-{
-    public class Simulation : ScriptableObject
-    {
-        public int idSimulation;
-        public string simulationName;
-        public int idChapter;
-        public int type;
-
-        public void Init(int _idSimulation, string _simulationName, int _idChapter, int _type)
-        {
-            idSimulation = _idSimulation;
-            simulationName = _simulationName;
-            idChapter = _idChapter;
-            type = _type;
+        public Simulation(int idSimulation, string simulationName, int idChapter, int type) {
+            IdSimulation = idSimulation;
+            SimulationName = simulationName;
+            IdChapter = idChapter;
+            Type = type;
         }
     }
 }

@@ -1,31 +1,26 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 using System;
 
-namespace DatabaseSystem.ScriptableObjects
-{
-    public class Institution : ScriptableObject
-    {
-        public int idInstitution;
-        public string license;
-        public string institutionName;
-        public string street;
-        public int zipcode;
-        public string city;
-        public DateTime contractStart;
-        public DateTime contractEnd;
+namespace Data.Objects {
+    public class Institution {
+        public readonly int IdInstitution;
+        public readonly string License;
+        public readonly string InstitutionName;
+        public readonly string Street;
+        public readonly int ZIPCode;
+        public readonly string City;
+        public readonly DateTime ContractStart;
+        public readonly DateTime ContractEnd;
 
-        public void Init(int _idInstitution, string _license, string _institutionName, string _street, int _zipcode, string _city, DateTime _contractStart, DateTime _contractEnd)
-        {
-            idInstitution = _idInstitution;
-            license = _license;
-            institutionName = _institutionName;
-            street = _street;
-            zipcode = _zipcode;
-            city = _city;
-            contractStart = _contractStart;
-            contractEnd = _contractEnd;
+        public Institution(int idInstitution, string license, string institutionName, string street, int zipcode,
+            string city, DateTime contractStart, DateTime contractEnd) {
+            IdInstitution = idInstitution;
+            License = license;
+            InstitutionName = institutionName;
+            Street = street;
+            ZIPCode = zipcode;
+            City = city;
+            ContractStart = contractStart;
+            ContractEnd = contractEnd;
         }
     }
 }
