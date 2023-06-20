@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 using VRSimulation;
 
 public class VRSettingsManager : MonoBehaviour {
@@ -24,10 +23,9 @@ public class VRSettingsManager : MonoBehaviour {
 
     [Header("UI")]
     [SerializeField] public Canvas UI;
-    [SerializeField] public GameObject UIModalParamSliders;
+    [SerializeField] public GameObject UIModal;
+    [SerializeField] public GameObject UIModalParamSlidersTextPrefab;
     [SerializeField] public float UIModalParamSlidersOffsetY = -50f;
-    [SerializeField] public GameObject UIFlowButtons;
-    [SerializeField] public Button UIFlowButtonLaunch;
-    [SerializeField] public Button UIButtonReset;
+    [SerializeField] public GameObject UIModalFlowButtonsPrefab;
     [SerializeField] public GameObject UISliderPrefab;
 }
