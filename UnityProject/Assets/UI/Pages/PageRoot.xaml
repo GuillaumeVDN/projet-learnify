@@ -13,28 +13,14 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-       
-        
             <Grid Grid.Row="1" Margin="10,10,10,10" VerticalAlignment="Center" HorizontalAlignment="Center">
                 <local:LoginPage x:Name="LoginPageInstance" Visibility="Visible" />
-                <local:NiveauxPage x:Name="NiveauxPageInstance" Visibility="Hidden" />
+                <local:SubjectsPage x:Name="SubjectsPageInstance" Visibility="Hidden" />
                 <local:ThemesPage x:Name="ThemesPageInstance" Visibility="Hidden" />
                 <local:ChapitresPage x:Name="ChapitresPageInstance" Visibility="Hidden" />
                 <local:SimulationsPage x:Name="SimulationsPageInstance" Visibility="Hidden" />
                 <local:SimulationPage x:Name="SimulationPageInstance" Visibility="Hidden" />
             </Grid>
-
-            <!-- <Grid Grid.Row="2">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-        
-           <Button Grid.Column="0" x:Name="Page1" Content="Go to page 1" Command="{Binding CommandPage1}" />
-            <Button Grid.Column="1" x:Name="Page2" Content="Go to page 2" Command="{Binding CommandPage2}" />
-            <Button Grid.Column="2" x:Name="Page3" Content="Go to page 3" Command="{Binding CommandPage3}" />
-        </Grid>-->
 
         </Grid>
     </Viewbox>

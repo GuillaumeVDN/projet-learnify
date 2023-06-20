@@ -47,26 +47,15 @@ namespace VRSimulation {
                 value.Remove();
 
             foreach (var (_, value) in _sliders)
-                Destroy(value.transform.gameObject);
+                Destroy(value.gameObject);
 
             foreach (var (_, (value, _)) in _vectorTargets)
-                Destroy(value);
+                Destroy(value.gameObject);
         }
 
         public void RegisterUI() {
             var transformUI = VRSettingsManager.INST.UI.transform;
-            var transformUIModal = VRSettingsManager.INST.UIModalParamSlidersTextPrefab.transform;
-
-            // register flow buttons
-            if (Simulation is FlowSimulation flow) {
-                var flowButtons = Instantiate(VRSettingsManager.INST.UIModalFlowButtonsPrefab, transformUI);
-                var buttonLaunch = flowButtons.transform.Find("LaunchButton").GetComponent<Button>();
-                buttonLaunch.onClick.AddListener(() => { flow.NextStep(); });
-            }
-
-            // setup reset button
-            var resetButton = transformUI.Find("ResetButton").GetComponent<Button>();
-            resetButton.onClick.AddListener(() => { VRSimulationManager.INST.ResetSimulation(); });
+            var transformUIModal = VRSettingsManager.INST.UIModal.transform;
 
             // spawn sliders for ParamFloats
             var floats = Simulation.Parameters
@@ -108,6 +97,16 @@ namespace VRSimulation {
                     _sliders[param] = slider;
                 }
             }
+            
+            // register flow buttons
+            if (Simulation is FlowSimulation flow) {
+                var flowButtons = Instantiate(VRSettingsManager.INST.UIModalFlowButtonsPrefab, transformUIModal);
+                var buttonLaunch = flowButtons.transform.Find("LaunchButton").GetComponent<Button>();
+                buttonLaunch.onClick.AddListener(() => { flow.NextStep(); });
+            }
+
+            // setup reset button
+            VRSettingsManager.INST.UIModalResetButton.onClick.AddListener(() => { VRSimulationManager.INST.ResetSimulation(); });
         }
 
         public void RegisterObjects() {

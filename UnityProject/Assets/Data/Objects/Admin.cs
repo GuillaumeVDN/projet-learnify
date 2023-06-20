@@ -1,8 +1,8 @@
 namespace Data.Objects {
     public class Admin {
-        public readonly int IdAdmin;
-        public readonly bool IsActive;
-        public readonly int IdInstitution;
+        public int IdAdmin { get; }
+        public bool IsActive { get; }
+        public int IdInstitution { get; }
 
         public Admin(int idAdmin, bool isActive, int idInstitution) {
             IdAdmin = idAdmin;

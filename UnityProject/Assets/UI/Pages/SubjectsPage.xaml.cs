@@ -1,8 +1,8 @@
 using Noesis;
 
 namespace UI {
-    public class NiveauxPage : UserControl {
-        public NiveauxPage() {
+    public class SubjectsPage : UserControl {
+        public SubjectsPage() {
             NoesisUnity.LoadComponent(this);
         }
     }

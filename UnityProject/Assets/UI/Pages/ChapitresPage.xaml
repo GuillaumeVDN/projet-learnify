@@ -56,7 +56,6 @@
                      <Border Background="white" CornerRadius="8">
                          <DockPanel DockPanel.Dock="Left" LastChildFill="False">
                              
-                            
                              <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                                 <Button Background="#0F70B7" Command="{Binding CommandThemesPage}" Width="50" Height="30">
                                     <Image Source="Images/back-arrow.png" Width="50"/>
@@ -65,7 +64,25 @@
                                     <TextBlock Text="Chapitres" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="white" />
                                 </Border>
                              </DockPanel>
-                             <DockPanel DockPanel.Dock="Top">
+                             
+                             
+                             <ItemsControl ItemsSource="{Binding ShownChapters}">
+                                 <ItemsControl.ItemTemplate>
+                                     <DataTemplate>
+                                         <Grid>
+                                             <Grid.ColumnDefinitions>
+                                                 <ColumnDefinition Width="*" />
+                                                 <ColumnDefinition Width="*" />
+                                             </Grid.ColumnDefinitions>
+                                             <TextBlock Grid.Column="0" Text="{Binding ChapterName}" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="#0F70B7" DockPanel.Dock="Left"/>
+                                             <Button Grid.Column="1" Command="{Binding UIOpenPageCommand}" Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
+                                         </Grid>
+                                     </DataTemplate>
+                                 </ItemsControl.ItemTemplate>
+                             </ItemsControl>
+
+                             
+                             <!--<DockPanel DockPanel.Dock="Top">
                                  <Button Command="{Binding CommandSimulationsPage}" Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
                                  <TextBlock Text="Chapitre 1" FontSize="15" TextAlignment="Left" Margin="10,10,10,10" Foreground="#0F70B7" DockPanel.Dock="Left"/>
                              </DockPanel>
@@ -82,7 +99,7 @@
                              <DockPanel DockPanel.Dock="Top">
                                  <Button Command="{Binding CommandSimulationsPage}" Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
                                  <TextBlock Text="Chapitre 3" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="#0F70B7" DockPanel.Dock="Left" />
-                             </DockPanel>
+                             </DockPanel>-->
                          </DockPanel>
                      </Border>
                  </DockPanel>

@@ -1,20 +1,27 @@
+using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
+using Data;
+using Data.Objects;
 using Noesis;
+using Unity.VisualScripting;
 using Utils;
 using UnityEngine;
 
 namespace UI {
     public class PageRoot : UserControl {
-        
+        private static PageRoot _instance;
+        public static PageRoot INST => _instance;
+
         private UserControl LoginPageInstance;
-        private UserControl NiveauxPageInstance;
+        private UserControl SubjectsPageInstance;
         private UserControl ThemesPageInstance;
         private UserControl ChapitresPageInstance;
         private UserControl SimulationsPageInstance;
         private UserControl SimulationPageInstance;
 
         public ICommand CommandLoginPage { get; private set; }
-        public ICommand CommandNiveauxPage { get; private set; }
+        public ICommand CommandSubjectsPage { get; private set; }
         public ICommand CommandThemesPage { get; private set; }
         public ICommand CommandChapitresPage { get; private set; }
         public ICommand CommandSimulationsPage { get; private set; }
@@ -22,31 +29,41 @@ namespace UI {
         private TextBox MyTextbox;
         public ICommand CommandPrintText { get; private set; }
 
+        public ObservableCollection<Subject> ShownSubjects { get; } = new(TempDataContainer.INST.Subjects.Values);
+        public Subject ShownSubject { get; set; }
+        public ObservableCollection<Theme> ShownThemes { get; } = new();
+        public Theme ShownTheme { get; set; }
+        public ObservableCollection<Chapter> ShownChapters { get; } = new();
+        public Chapter ShownChapter { get; set; }
+        public ObservableCollection<Simulation> ShownSimulations { get; } = new();
+
         public PageRoot() {
+            _instance = this;
+
             NoesisUnity.LoadComponent(this);
             DataContext = this;
-            
+
             LoginPageInstance = (UserControl) FindName("LoginPageInstance");
-            NiveauxPageInstance = (UserControl) FindName("NiveauxPageInstance");
+            SubjectsPageInstance = (UserControl) FindName("SubjectsPageInstance");
             ThemesPageInstance = (UserControl) FindName("ThemesPageInstance");
             ChapitresPageInstance = (UserControl) FindName("ChapitresPageInstance");
             SimulationsPageInstance = (UserControl) FindName("SimulationsPageInstance");
             SimulationPageInstance = (UserControl) FindName("SimulationPageInstance");
 
             CommandLoginPage = new UIDelegateCommand(_ => SetActivePage(LoginPageInstance));
-            CommandNiveauxPage = new UIDelegateCommand(_ => SetActivePage(NiveauxPageInstance));
+            CommandSubjectsPage = new UIDelegateCommand(_ => SetActivePage(SubjectsPageInstance));
             CommandThemesPage = new UIDelegateCommand(_ => SetActivePage(ThemesPageInstance));
             CommandChapitresPage = new UIDelegateCommand(_ => SetActivePage(ChapitresPageInstance));
             CommandSimulationsPage = new UIDelegateCommand(_ => SetActivePage(SimulationsPageInstance));
             CommandSimulationPage = new UIDelegateCommand(_ => SetActivePage(SimulationPageInstance));
 
-            MyTextbox = (TextBox)FindName("mdp");
+            MyTextbox = (TextBox) FindName("mdp");
             CommandPrintText = new UIDelegateCommand(PrintText);
         }
-        
+
         private void SetActivePage(UserControl page) {
             LoginPageInstance.Visibility = Visibility.Hidden;
-            NiveauxPageInstance.Visibility = Visibility.Hidden;
+            SubjectsPageInstance.Visibility = Visibility.Hidden;
             ThemesPageInstance.Visibility = Visibility.Hidden;
             ChapitresPageInstance.Visibility = Visibility.Hidden;
             SimulationsPageInstance.Visibility = Visibility.Hidden;
@@ -54,10 +71,23 @@ namespace UI {
             page.Visibility = Visibility.Visible;
         }
 
-         private void PrintText(object sender) {
+        public void RefreshShownTree() {
+            ShownSubjects.Clear();
+            ShownSubjects.AddRange(TempDataContainer.INST.Subjects.Values);
+            
+            ShownThemes.Clear();
+            ShownThemes.AddRange(TempDataContainer.INST.Themes.Values.Where(theme => theme.IdSubject == ShownSubject?.IdSubject));
+            
+            ShownChapters.Clear();
+            ShownChapters.AddRange(TempDataContainer.INST.Chapters.Values.Where(chapitre => chapitre.IdTheme == ShownTheme?.IdTheme));
+
+            ShownSimulations.Clear();
+            ShownSimulations.AddRange(TempDataContainer.INST.Simulations.Values.Where(simulation => simulation.IdChapter == ShownChapter?.IdChapter));
+        }
+
+        private void PrintText(object sender) {
             Debug.Log("Text: " + MyTextbox.Text);
             //CommandPage2();
         }
-
     }
 }

@@ -15,7 +15,7 @@ namespace Data {
         }
         
         public Dictionary<int, Institution> Institutions = new() {
-            { 0, new Institution(0, "License", "Institution", "Street", 10, "City", DateTime.MinValue, DateTime.MaxValue) }
+            { 0, new Institution(0, "License", "Institution", "Street", 10, "City", DateTime.MinValue, DateTime.MaxValue) },
         };
         
         public Dictionary<int, Teacher> Teachers = new() {
@@ -23,15 +23,18 @@ namespace Data {
         };
         
         public Dictionary<int, Subject> Subjects = new() {
-            { 0, new Subject(0, "Subject") }
+            { 0, new Subject(0, "My Subject 0") },
+            { 1, new Subject(1, "My Subject 1") }
         };
         
         public Dictionary<int, Theme> Themes = new() {
-            { 0, new Theme(0, "Theme", "Class Level", 0) }
+            { 0, new Theme(0, "My Theme 0", "Class Level 0", 0) },
+            { 1, new Theme(1, "My Theme 1", "Class Level 1", 0) }
         };
         
         public Dictionary<int, Chapter> Chapters = new() {
-            { 0, new Chapter(0, "Chapter", 0) }
+            { 0, new Chapter(0, "My Chapter 0", 0) },
+            { 1, new Chapter(1, "My Chapter 1", 0) }
         };
         
         public Dictionary<int, Simulation> Simulations = new() {
