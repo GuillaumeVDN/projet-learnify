@@ -55,7 +55,7 @@ namespace VRSimulation {
             foreach (var value in _uiElements)
                 Destroy(value);
             
-            VRSettingsManager.INST.UIModalResetButton.onClick.RemoveAllListeners();
+            VRSettingsManager.INST.UIModalResetButton.onClick?.RemoveAllListeners();
         }
 
         public void RegisterUI() {
@@ -98,6 +98,8 @@ namespace VRSimulation {
 
                     transformSlider.name = "Param_" + param.Name;
                     sliderTextTitle.text = param.Name;
+                    sliderTextValue.text = param.CurrentValue.Value.ToString("F2");
+                    
                     slider.minValue = param.MinValue;
                     slider.maxValue = param.MaxValue;
                     slider.value = param.CurrentValue.Value;
