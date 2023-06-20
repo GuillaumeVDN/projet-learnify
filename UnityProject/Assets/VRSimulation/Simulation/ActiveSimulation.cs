@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VRSimulation.Elements;
 using VRSimulation.Parameter;
@@ -11,18 +11,54 @@ using VRSimulation.Render;
 namespace VRSimulation {
     public class ActiveSimulation : MonoBehaviour {
 
-        private Simulation vrSimulation;
-        
+        private static ActiveSimulation _instance;
+        public static ActiveSimulation INST {
+            get {
+                if (_instance == null) _instance = FindObjectOfType<ActiveSimulation>();
+                return _instance;
+            }
+        }
+
+        private Simulation _simulation;
         private readonly Dictionary<Element, RenderedObject> _rendered = new();
         private readonly HashSet<Element> _toRefresh = new();
         private readonly Dictionary<ParamFloat, Slider> _sliders = new();
         private readonly Dictionary<ParamVector3, Action> _vectorTargets = new();
 
         private void Start() {
-            vrSimulation = VRSimulationList.SimulationBuilders[(int) VRSettingsManager.INST.ActiveSimulation]();
+            _simulation = VRSimulationList.SimulationBuilders[(int) VRSettingsManager.INST.ActiveSimulation]();
+            
+            RegisterUI();
+            RegisterObjects();
+
+            RenderAll();
+        }
+
+        public void Update() {
+            foreach (var (_, checker) in _vectorTargets)
+                checker();
+            
+            Render(_toRefresh);
+            _toRefresh.Clear();
+        }
+
+        public void RegisterUI() {
+            // register or hide flow buttons
+            if (_simulation is FlowSimulation) {
+                VRSettingsManager.INST.UIFlowButtonLaunch.onClick.AddListener(() => {
+                });
+            } else {
+                Destroy(VRSettingsManager.INST.UIFlowButtons);
+            }
+            
+            // setup reset button
+            VRSettingsManager.INST.UIButtonReset.onClick.AddListener(() => {
+                var activeSceneIndex = SceneManager.GetActiveScene().buildIndex;
+                SceneManager.LoadScene(activeSceneIndex);
+            });
             
             // spawn sliders for ParamFloats
-            var floats = vrSimulation.Parameters
+            var floats = _simulation.Parameters
                 .ConvertAll(it => it is ParamFloat p ? p : null)
                 .FindAll(it => it != null && it.WhoCanChange.StudentCanChange());
             
@@ -51,7 +87,7 @@ namespace VRSimulation {
                     slider.value = param.CurrentValue.Value;
                     
                     // setup listener
-                    var dependingElements = vrSimulation.Elements.FindAll(it => it.Parameters.Contains(param));
+                    var dependingElements = _simulation.Elements.FindAll(it => it.Parameters.Contains(param));
                     slider.onValueChanged.AddListener(value => {
                         param.CurrentValue.Value = value;
                         sliderTextValue.text = value.ToString("F2");
@@ -63,9 +99,11 @@ namespace VRSimulation {
                 }
             }
             Destroy(VRSettingsManager.INST.UISliderPrefab);
-            
+        }
+
+        public void RegisterObjects() {
             // spawn arrow targets for ParamVector3s
-            var vectors = vrSimulation.Parameters
+            var vectors = _simulation.Parameters
                 .ConvertAll(it => it is ParamVector3 p ? p : null)
                 .FindAll(it => it != null && it.WhoCanChange.StudentCanChange());
 
@@ -76,7 +114,7 @@ namespace VRSimulation {
                 targetObj.transform.localPosition = param.CurrentValue.Value;
                 
                 // setup change checker
-                var dependingElements = vrSimulation.Elements.FindAll(it => it.Parameters.Contains(param));
+                var dependingElements = _simulation.Elements.FindAll(it => it.Parameters.Contains(param));
                 var prev = targetObj.transform.position;
                 
                 _vectorTargets[param] = () => {
@@ -90,20 +128,9 @@ namespace VRSimulation {
                 };
             }
             Destroy(VRSettingsManager.INST.ArrowTargetGrabPrefab);
-
-            // render all elements
-            RenderAll();
         }
 
-        private void Update() {
-            foreach (var (_, checker) in _vectorTargets)
-                checker();
-            
-            Render(_toRefresh);
-            _toRefresh.Clear();
-        }
-
-        private void RenderAll() => Render(vrSimulation.Elements);
+        private void RenderAll() => Render(_simulation.Elements);
         private void Render(IEnumerable<Element> elements) {
             foreach (var element in elements)
                 Render(element);
