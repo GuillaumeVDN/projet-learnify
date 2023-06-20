@@ -1,4 +1,5 @@
-﻿using VRSimulation.Parameter;
+﻿using UnityEngine;
+using VRSimulation.Parameter;
 using VRSimulation.Render;
 
 namespace VRSimulation.Elements {
@@ -18,7 +19,15 @@ namespace VRSimulation.Elements {
             new RenderedArrow(Origin.CurrentValue.Value, Target.CurrentValue.Value);
 
         public void ApplyTo(Element element) {
-            throw new System.NotImplementedException();
+            var rendered = ActiveSimulation.INST.Rendered[element];
+            foreach (var obj in rendered.GetCreatedGameObjects()) {
+                var comp = obj.GetComponent<Rigidbody>();
+                if (comp) {
+                    comp.useGravity = true;
+                    comp.AddForce(Target.CurrentValue.Value, ForceMode.Impulse);
+                    Debug.Log("Applied force " + Target.CurrentValue.Value + " to " + element.Name);
+                }
+            }
         }
     }
 }

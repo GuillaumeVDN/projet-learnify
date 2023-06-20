@@ -23,6 +23,8 @@ namespace VRSimulation.Render {
             _container.GetComponent<Renderer>().material = VRSettingsManager.INST.MaterialRenderedMesh;
         }
  
+        public GameObject[] GetCreatedGameObjects() => new[] { _container };
+
         public void Remove() {
             if (_container)
                 Object.Destroy(_container);

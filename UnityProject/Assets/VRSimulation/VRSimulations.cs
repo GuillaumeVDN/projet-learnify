@@ -14,12 +14,12 @@ namespace VRSimulation {
         public static readonly Func<Simulation>[] SimulationBuilders = {
             // 0 (forces)
             () => {
-                var cubeOrgin = new Vector3(0f, 1f, 0f);
-                var paramCubeOrigin = new ParamVector3(cubeOrgin);
+                var cubeOrigin = new Vector3(0f, 1.5f, 0f);
+                var paramCubeOrigin = new ParamVector3(cubeOrigin);
                 var paramCubeDimensions = new ParamFloat("Dimensions du cube", 0.5f, minValue: 0.1f, maxValue: 1f);  // new ParamFloat(0.5f);
-                var paramForce1Target = new ParamVector3("Cible de Vecteur de force 1", cubeOrgin + Vector3.up);
-                var paramForce2Target = new ParamVector3("Cible de Vecteur de force 2", cubeOrgin + Vector3.left);
-                var paramForce3Target = new ParamVector3("Cible de Vecteur de force 3", cubeOrgin + Vector3.left + Vector3.forward);
+                var paramForce1Target = new ParamVector3("Cible de Vecteur de force 1", cubeOrigin + Vector3.up);
+                var paramForce2Target = new ParamVector3("Cible de Vecteur de force 2", cubeOrigin + Vector3.back);
+                var paramForce3Target = new ParamVector3("Cible de Vecteur de force 3", cubeOrigin + Vector3.left);
 
                 var elemCube = new ElementCuboid("Cube", paramCubeOrigin, paramCubeDimensions, paramCubeDimensions, paramCubeDimensions);
                 var elemForce1 = new ElementVector("Vecteur de force 1", paramCubeOrigin, paramForce1Target);
@@ -44,13 +44,13 @@ namespace VRSimulation {
             () => {
                 var functionOrigin = new Vector3(0f, 1f, 0f);
                 var paramFunctionOrigin = new ParamVector3(functionOrigin);
-                var paramMinX = new ParamFloat("Min X", -10f, minValue: -25f, maxValue: 25f);
-                var paramMaxX = new ParamFloat("Max X", 10f, minValue: -25f, maxValue: 25f);
-                var paramMinY = new ParamFloat("Min Y", -10f, minValue: -25f, maxValue: 25f);
-                var paramMaxY = new ParamFloat("Max Y", 10f, minValue: -25f, maxValue: 25f);
+                var paramMinX = new ParamFloat("Min X", -10f, minValue: -50f, maxValue: 50f);
+                var paramMaxX = new ParamFloat("Max X", 10f, minValue: -50f, maxValue: 50f);
+                var paramMinY = new ParamFloat("Min Y", -10f, minValue: -50f, maxValue: 50f);
+                var paramMaxY = new ParamFloat("Max Y", 10f, minValue: -50f, maxValue: 50f);
                 var paramT = new ParamFloat("t", 0f, minValue: 0f, maxValue: 10f);
                 var paramFormula = new ParamString("Formule", "cos(x + t) + sin(y + t)");
-                var paramResolution = new ParamFloat("Résolution", 100f, minValue: 10f, maxValue: 250f);
+                var paramResolution = new ParamFloat("Résolution", 100f, minValue: 10f, maxValue: 150f);
 
                 var elemFunction = new ElementFunction2V("Fonction", paramFunctionOrigin,
                     paramMinX, paramMaxX, paramMinY, paramMaxY, new() { { 't', paramT } }, paramFormula, paramResolution);

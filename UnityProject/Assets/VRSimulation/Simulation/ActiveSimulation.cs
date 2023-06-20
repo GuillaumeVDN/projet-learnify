@@ -19,18 +19,18 @@ namespace VRSimulation {
             }
         }
 
-        private Simulation _simulation;
-        private readonly Dictionary<Element, RenderedObject> _rendered = new();
+        public Simulation Simulation;
+        public readonly Dictionary<Element, RenderedObject> Rendered = new();
         private readonly HashSet<Element> _toRefresh = new();
         private readonly Dictionary<ParamFloat, Slider> _sliders = new();
         private readonly Dictionary<ParamVector3, Action> _vectorTargets = new();
 
         private void Start() {
-            _simulation = VRSimulationList.SimulationBuilders[(int) VRSettingsManager.INST.ActiveSimulation]();
+            Simulation = VRSimulationList.SimulationBuilders[(int) VRSettingsManager.INST.ActiveSimulation]();
             
             RegisterUI();
             RegisterObjects();
-
+            
             RenderAll();
         }
 
@@ -44,8 +44,9 @@ namespace VRSimulation {
 
         public void RegisterUI() {
             // register or hide flow buttons
-            if (_simulation is FlowSimulation) {
+            if (Simulation is FlowSimulation flow) {
                 VRSettingsManager.INST.UIFlowButtonLaunch.onClick.AddListener(() => {
+                    flow.NextStep();
                 });
             } else {
                 Destroy(VRSettingsManager.INST.UIFlowButtons);
@@ -58,7 +59,7 @@ namespace VRSimulation {
             });
             
             // spawn sliders for ParamFloats
-            var floats = _simulation.Parameters
+            var floats = Simulation.Parameters
                 .ConvertAll(it => it is ParamFloat p ? p : null)
                 .FindAll(it => it != null && it.WhoCanChange.StudentCanChange());
             
@@ -87,7 +88,7 @@ namespace VRSimulation {
                     slider.value = param.CurrentValue.Value;
                     
                     // setup listener
-                    var dependingElements = _simulation.Elements.FindAll(it => it.Parameters.Contains(param));
+                    var dependingElements = Simulation.Elements.FindAll(it => it.Parameters.Contains(param));
                     slider.onValueChanged.AddListener(value => {
                         param.CurrentValue.Value = value;
                         sliderTextValue.text = value.ToString("F2");
@@ -103,7 +104,7 @@ namespace VRSimulation {
 
         public void RegisterObjects() {
             // spawn arrow targets for ParamVector3s
-            var vectors = _simulation.Parameters
+            var vectors = Simulation.Parameters
                 .ConvertAll(it => it is ParamVector3 p ? p : null)
                 .FindAll(it => it != null && it.WhoCanChange.StudentCanChange());
 
@@ -114,7 +115,7 @@ namespace VRSimulation {
                 targetObj.transform.localPosition = param.CurrentValue.Value;
                 
                 // setup change checker
-                var dependingElements = _simulation.Elements.FindAll(it => it.Parameters.Contains(param));
+                var dependingElements = Simulation.Elements.FindAll(it => it.Parameters.Contains(param));
                 var prev = targetObj.transform.position;
                 
                 _vectorTargets[param] = () => {
@@ -130,18 +131,18 @@ namespace VRSimulation {
             Destroy(VRSettingsManager.INST.ArrowTargetGrabPrefab);
         }
 
-        private void RenderAll() => Render(_simulation.Elements);
+        private void RenderAll() => Render(Simulation.Elements);
         private void Render(IEnumerable<Element> elements) {
             foreach (var element in elements)
                 Render(element);
         }
         private void Render(Element element) {
-            if (_rendered.TryGetValue(element, out var existing))
+            if (Rendered.TryGetValue(element, out var existing))
                 existing.Remove();
             
             var rendered = element.BuildRendered();
             rendered.Create(VRSettingsManager.INST.ElementsContainer, element.Origin.CurrentValue.Value);
-            _rendered[element] = rendered;
+            Rendered[element] = rendered;
         }
     }
 }

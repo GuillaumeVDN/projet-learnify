@@ -17,7 +17,15 @@ namespace VRSimulation.Render {
             _sphere.transform.parent = parent;
             _sphere.transform.localPosition = position;
             _sphere.transform.localScale = new(Radius, Radius, Radius);
+            _sphere.layer = 8;  // objects collision
+            
+            var rb = _sphere.AddComponent<Rigidbody>();
+            rb.mass = Radius * Radius * Radius;
+            rb.isKinematic = true;
+            rb.useGravity = false;
         }
+
+        public GameObject[] GetCreatedGameObjects() => new[] { _sphere };
 
         public void Remove() {
             if (_sphere) {

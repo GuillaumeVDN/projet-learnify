@@ -32,6 +32,8 @@ namespace VRSimulation.Render {
             body.transform.localScale = localScale;
         }
         
+        public GameObject[] GetCreatedGameObjects() => new[] { _arrow };
+
         public void Remove() {
             if (_arrow)
                 Object.Destroy(_arrow);

@@ -67,5 +67,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArrowPole
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c30fd01b5c6d22445b34c3c40bd3d105, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c30fd01b5c6d22445b34c3c40bd3d105, type: 3}

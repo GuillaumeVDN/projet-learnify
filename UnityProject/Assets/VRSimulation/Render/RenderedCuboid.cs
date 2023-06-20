@@ -17,7 +17,13 @@ namespace VRSimulation.Render {
             _cube.transform.parent = parent;
             _cube.transform.localPosition = position;
             _cube.transform.localScale = Dimensions;
+            _cube.layer = 8;  // objects collision
+            
+            var rb = _cube.AddComponent<Rigidbody>();
+            rb.useGravity = false;
         }
+        
+        public GameObject[] GetCreatedGameObjects() => new[] { _cube };
 
         public void Remove() {
             if (_cube) {
