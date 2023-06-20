@@ -62,13 +62,13 @@
                              <ItemsControl ItemsSource="{Binding ShownSubjects}">
                                  <ItemsControl.ItemTemplate>
                                      <DataTemplate>
-                                         <Grid>
+                                         <Grid MinWidth="500" Margin="5,5,5,5">
                                              <Grid.ColumnDefinitions>
                                                  <ColumnDefinition Width="*" />
-                                                 <ColumnDefinition Width="*" />
+                                                 <ColumnDefinition Width="80" />
                                              </Grid.ColumnDefinitions>
-                                             <TextBlock Grid.Column="0" Text="{Binding SubjectName}" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="#0F70B7" DockPanel.Dock="Left"/>
-                                             <Button Grid.Column="1" Command="{Binding UIOpenPageCommand}" Content="accès" Background="#F9B233" Foreground="white" Margin="10,10,10,10" FontSize="12" Width="80" Height="26" DockPanel.Dock="Right"/>
+                                             <TextBlock Grid.Column="0" Text="{Binding SubjectName}" FontSize="15" TextAlignment="Left" Foreground="#0F70B7" />
+                                             <Button Grid.Column="1" Command="{Binding UIOpenPageCommand}" Content="accès" Background="#F9B233" Foreground="white" FontSize="12" Width="80" Height="26" VerticalAlignment="Center" HorizontalAlignment="Center" />
                                          </Grid>
                                      </DataTemplate>
                                  </ItemsControl.ItemTemplate>
