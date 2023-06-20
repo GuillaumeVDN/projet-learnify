@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using VRSimulation.Elements;
 using VRSimulation.Parameter;
@@ -24,6 +23,7 @@ namespace VRSimulation {
         private readonly HashSet<Element> _toRefresh = new();
         private readonly Dictionary<ParamFloat, Slider> _sliders = new();
         private readonly Dictionary<ParamVector3, Tuple<GameObject, Action>> _vectorTargets = new();
+        private readonly HashSet<GameObject> _uiElements = new();
 
         private void Start() {
             Simulation = VRSimulationList.SimulationBuilders[(int)VRSettingsManager.INST.ActiveSimulation]();
@@ -51,11 +51,28 @@ namespace VRSimulation {
 
             foreach (var (_, (value, _)) in _vectorTargets)
                 Destroy(value.gameObject);
+            
+            foreach (var value in _uiElements)
+                Destroy(value);
+            
+            VRSettingsManager.INST.UIModalResetButton.onClick.RemoveAllListeners();
         }
 
         public void RegisterUI() {
             var transformUI = VRSettingsManager.INST.UI.transform;
             var transformUIModal = VRSettingsManager.INST.UIModal.transform;
+
+            // setup reset button
+            VRSettingsManager.INST.UIModalResetButton.onClick.AddListener(() => { VRSimulationManager.INST.ResetSimulation(); });
+            
+            // register flow buttons
+            if (Simulation is FlowSimulation flow) {
+                var flowButtons = Instantiate(VRSettingsManager.INST.UIModalFlowButtonsPrefab, transformUIModal);
+                var buttonLaunch = flowButtons.transform.Find("LaunchButton").GetComponent<Button>();
+                buttonLaunch.onClick.AddListener(() => { flow.NextStep(); });
+                
+                _uiElements.Add(flowButtons);
+            }
 
             // spawn sliders for ParamFloats
             var floats = Simulation.Parameters
@@ -63,7 +80,7 @@ namespace VRSimulation {
                 .FindAll(it => it != null && it.WhoCanChange.StudentCanChange());
 
             if (floats.Count > 0) {
-                Instantiate(VRSettingsManager.INST.UIModalParamSlidersTextPrefab, transformUIModal);
+                _uiElements.Add(Instantiate(VRSettingsManager.INST.UIModalParamSlidersTextPrefab, transformUIModal));
 
                 var offset = 0f;
                 foreach (var param in floats) {
@@ -97,16 +114,6 @@ namespace VRSimulation {
                     _sliders[param] = slider;
                 }
             }
-            
-            // register flow buttons
-            if (Simulation is FlowSimulation flow) {
-                var flowButtons = Instantiate(VRSettingsManager.INST.UIModalFlowButtonsPrefab, transformUIModal);
-                var buttonLaunch = flowButtons.transform.Find("LaunchButton").GetComponent<Button>();
-                buttonLaunch.onClick.AddListener(() => { flow.NextStep(); });
-            }
-
-            // setup reset button
-            VRSettingsManager.INST.UIModalResetButton.onClick.AddListener(() => { VRSimulationManager.INST.ResetSimulation(); });
         }
 
         public void RegisterObjects() {
@@ -117,8 +124,7 @@ namespace VRSimulation {
 
             foreach (var param in vectors) {
                 // spawn target at correct position
-                var targetObj = Instantiate(VRSettingsManager.INST.ArrowTargetGrabPrefab,
-                    VRSettingsManager.INST.ElementsContainer);
+                var targetObj = Instantiate(VRSettingsManager.INST.ArrowTargetGrabPrefab, VRSettingsManager.INST.ElementsContainer);
                 targetObj.name = "Param_" + param.Name;
                 targetObj.transform.localPosition = param.CurrentValue.Value;
 
