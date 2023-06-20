@@ -16,12 +16,12 @@
        
         
             <Grid Grid.Row="1" Margin="10,10,10,10" VerticalAlignment="Center" HorizontalAlignment="Center">
-                <local:MyLoginPage x:Name="MyLoginPageInstance" Visibility="Visible" />
+                <local:LoginPage x:Name="LoginPageInstance" Visibility="Visible" />
                 <local:NiveauxPage x:Name="NiveauxPageInstance" Visibility="Hidden" />
                 <local:ThemesPage x:Name="ThemesPageInstance" Visibility="Hidden" />
                 <local:ChapitresPage x:Name="ChapitresPageInstance" Visibility="Hidden" />
                 <local:SimulationsPage x:Name="SimulationsPageInstance" Visibility="Hidden" />
-                <local:SampleSimulationPage x:Name="SampleSimulationPageInstance" Visibility="Hidden" />
+                <local:SimulationPage x:Name="SimulationPageInstance" Visibility="Hidden" />
             </Grid>
 
             <!-- <Grid Grid.Row="2">

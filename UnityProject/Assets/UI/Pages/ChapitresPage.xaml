@@ -15,13 +15,13 @@
          
              <DockPanel Margin="8,8,8,0" Grid.Row="0" LastChildFill="True" DockPanel.Dock="Top">
                  <Border Margin="4" Padding="0" DockPanel.Dock="Left" Height="70">
-                     <Image Source="logoMasterProject.png" Width="70"/>
+                     <Image Source="Images/logoMasterProject.png" Width="70"/>
                  </Border>
                  <Border Margin="4" DockPanel.Dock="Right" Height="50">
                      <StackPanel Orientation="Horizontal">
                          <TextBlock Text="Professeur X" FontSize="15" TextAlignment="Left" Margin="0,15,0,5" Foreground="white" />
-                         <Button Background="Transparent" Command="{Binding CommandMyLoginPage}" Width="40">
-                            <Image Source="power-icon.png"/>
+                         <Button Background="Transparent" Command="{Binding CommandLoginPage}" Width="40">
+                            <Image Source="Images/power-icon.png"/>
                          </Button>
                          
                      </StackPanel>
@@ -59,7 +59,7 @@
                             
                              <DockPanel DockPanel.Dock="Top" LastChildFill="False">
                                 <Button Background="#0F70B7" Command="{Binding CommandThemesPage}" Width="50" Height="30">
-                                    <Image Source="back-arrow.png" Width="50"/>
+                                    <Image Source="Images/back-arrow.png" Width="50"/>
                                  </Button>
                                 <Border CornerRadius="8" Background="#0F70B7" Margin="0" Padding="0" DockPanel.Dock="Top">
                                     <TextBlock Text="Chapitres" FontSize="15" TextAlignment="Left" Margin="8,8,0,5" Foreground="white" />

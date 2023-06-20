@@ -6,19 +6,19 @@ using UnityEngine;
 namespace UI {
     public class PageRoot : UserControl {
         
-        private UserControl MyLoginPageInstance;
+        private UserControl LoginPageInstance;
         private UserControl NiveauxPageInstance;
         private UserControl ThemesPageInstance;
         private UserControl ChapitresPageInstance;
         private UserControl SimulationsPageInstance;
-        private UserControl SampleSimulationPageInstance;
+        private UserControl SimulationPageInstance;
 
-        public ICommand CommandMyLoginPage { get; private set; }
+        public ICommand CommandLoginPage { get; private set; }
         public ICommand CommandNiveauxPage { get; private set; }
         public ICommand CommandThemesPage { get; private set; }
         public ICommand CommandChapitresPage { get; private set; }
         public ICommand CommandSimulationsPage { get; private set; }
-        public ICommand CommandSampleSimulationPage { get; private set; }
+        public ICommand CommandSimulationPage { get; private set; }
         private TextBox MyTextbox;
         public ICommand CommandPrintText { get; private set; }
 
@@ -26,31 +26,31 @@ namespace UI {
             NoesisUnity.LoadComponent(this);
             DataContext = this;
             
-            MyLoginPageInstance = (UserControl) FindName("MyLoginPageInstance");
+            LoginPageInstance = (UserControl) FindName("LoginPageInstance");
             NiveauxPageInstance = (UserControl) FindName("NiveauxPageInstance");
             ThemesPageInstance = (UserControl) FindName("ThemesPageInstance");
             ChapitresPageInstance = (UserControl) FindName("ChapitresPageInstance");
             SimulationsPageInstance = (UserControl) FindName("SimulationsPageInstance");
-            SampleSimulationPageInstance = (UserControl) FindName("SampleSimulationPageInstance");
+            SimulationPageInstance = (UserControl) FindName("SimulationPageInstance");
 
-            CommandMyLoginPage = new UIDelegateCommand(_ => SetActivePage(MyLoginPageInstance));
+            CommandLoginPage = new UIDelegateCommand(_ => SetActivePage(LoginPageInstance));
             CommandNiveauxPage = new UIDelegateCommand(_ => SetActivePage(NiveauxPageInstance));
             CommandThemesPage = new UIDelegateCommand(_ => SetActivePage(ThemesPageInstance));
             CommandChapitresPage = new UIDelegateCommand(_ => SetActivePage(ChapitresPageInstance));
             CommandSimulationsPage = new UIDelegateCommand(_ => SetActivePage(SimulationsPageInstance));
-            CommandSampleSimulationPage = new UIDelegateCommand(_ => SetActivePage(SampleSimulationPageInstance));
+            CommandSimulationPage = new UIDelegateCommand(_ => SetActivePage(SimulationPageInstance));
 
             MyTextbox = (TextBox)FindName("mdp");
             CommandPrintText = new UIDelegateCommand(PrintText);
         }
         
         private void SetActivePage(UserControl page) {
-            MyLoginPageInstance.Visibility = Visibility.Hidden;
+            LoginPageInstance.Visibility = Visibility.Hidden;
             NiveauxPageInstance.Visibility = Visibility.Hidden;
             ThemesPageInstance.Visibility = Visibility.Hidden;
             ChapitresPageInstance.Visibility = Visibility.Hidden;
             SimulationsPageInstance.Visibility = Visibility.Hidden;
-            SampleSimulationPageInstance.Visibility = Visibility.Hidden;
+            SimulationPageInstance.Visibility = Visibility.Hidden;
             page.Visibility = Visibility.Visible;
         }
 
