@@ -30,4 +30,7 @@ public class VRSettingsManager : MonoBehaviour {
     [SerializeField] public float UIModalParamSlidersOffsetY = -50f;
     [SerializeField] public GameObject UIModalFlowButtonsPrefab;
     [SerializeField] public GameObject UISliderPrefab;
+    
+    [Header("Teacher UI")]
+    [SerializeField] public MeshRenderer StudentPOV;
 }

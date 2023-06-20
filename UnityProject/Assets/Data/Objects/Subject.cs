@@ -16,7 +16,7 @@ namespace Data.Objects {
             
             UIOpenPageCommand = new UIDelegateCommand(_ => {
                 PageRoot.INST.ShownSubject = this;
-                PageRoot.INST.RefreshShownTree();
+                PageRoot.INST.RefreshTree();
                 PageRoot.INST.CommandThemesPage.Execute(null);
             });
         }

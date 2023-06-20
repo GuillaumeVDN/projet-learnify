@@ -20,14 +20,14 @@ namespace UI {
         private UserControl SimulationsPageInstance;
         private UserControl SimulationPageInstance;
 
-        public ICommand CommandLoginPage { get; private set; }
-        public ICommand CommandSubjectsPage { get; private set; }
-        public ICommand CommandThemesPage { get; private set; }
-        public ICommand CommandChapitresPage { get; private set; }
-        public ICommand CommandSimulationsPage { get; private set; }
-        public ICommand CommandSimulationPage { get; private set; }
+        public ICommand CommandLoginPage { get; }
+        public ICommand CommandSubjectsPage { get; }
+        public ICommand CommandThemesPage { get; }
+        public ICommand CommandChapitresPage { get; }
+        public ICommand CommandSimulationsPage { get; }
+        public ICommand CommandSimulationPage { get; }
         private TextBox MyTextbox;
-        public ICommand CommandPrintText { get; private set; }
+        public ICommand CommandPrintText { get; }
 
         public ObservableCollection<Subject> ShownSubjects { get; } = new(TempDataContainer.INST.Subjects.Values);
         public Subject ShownSubject { get; set; }
@@ -69,9 +69,11 @@ namespace UI {
             SimulationsPageInstance.Visibility = Visibility.Hidden;
             SimulationPageInstance.Visibility = Visibility.Hidden;
             page.Visibility = Visibility.Visible;
+            
+            VRSettingsManager.INST.StudentPOV.enabled = SimulationPageInstance.Visibility == Visibility.Visible;
         }
 
-        public void RefreshShownTree() {
+        public void RefreshTree() {
             ShownSubjects.Clear();
             ShownSubjects.AddRange(TempDataContainer.INST.Subjects.Values);
             
