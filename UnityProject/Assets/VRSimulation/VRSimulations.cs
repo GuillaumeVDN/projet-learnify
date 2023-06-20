@@ -14,21 +14,22 @@ namespace VRSimulation {
         public static readonly Func<Simulation>[] SimulationBuilders = {
             // 0 (forces)
             () => {
-                var cubeOrigin = new Vector3(0f, 1.5f, 0f);
+                var cubeOrigin = new Vector3(0f, 1f, -2f);
                 var paramCubeOrigin = new ParamVector3(cubeOrigin);
-                var paramCubeDimensions = new ParamFloat("Dimensions du cube", 0.5f, minValue: 0.1f, maxValue: 1f);  // new ParamFloat(0.5f);
-                var paramForce1Target = new ParamVector3("Cible de Vecteur de force 1", cubeOrigin + Vector3.up);
-                var paramForce2Target = new ParamVector3("Cible de Vecteur de force 2", cubeOrigin + Vector3.back);
-                var paramForce3Target = new ParamVector3("Cible de Vecteur de force 3", cubeOrigin + Vector3.left);
+                var paramCubeDimensions = new ParamFloat(0.5f);
+                var paramForceMultiplier = new ParamFloat("Multiplicateur de force", 5f, minValue: 1f, maxValue: 10f);
+                var paramForce1Target = new ParamVector3("Cible de Vecteur de force 1", cubeOrigin + Vector3.up / 2f);
+                var paramForce2Target = new ParamVector3("Cible de Vecteur de force 2", cubeOrigin + Vector3.forward / 2f);
+                var paramForce3Target = new ParamVector3("Cible de Vecteur de force 3", cubeOrigin + Vector3.left / 2f);
 
                 var elemCube = new ElementCuboid("Cube", paramCubeOrigin, paramCubeDimensions, paramCubeDimensions, paramCubeDimensions);
-                var elemForce1 = new ElementVector("Vecteur de force 1", paramCubeOrigin, paramForce1Target);
-                var elemForce2 = new ElementVector("Vecteur de force 2", paramCubeOrigin, paramForce2Target);
-                var elemForce3 = new ElementVector("Vecteur de force 3", paramCubeOrigin, paramForce3Target);
+                var elemForce1 = new ElementVector("Vecteur de force 1", paramCubeOrigin, paramForce1Target, paramForceMultiplier);
+                var elemForce2 = new ElementVector("Vecteur de force 2", paramCubeOrigin, paramForce2Target, paramForceMultiplier);
+                var elemForce3 = new ElementVector("Vecteur de force 3", paramCubeOrigin, paramForce3Target, paramForceMultiplier);
 
                 return new Exercise(
                     "Exercice sur les vecteurs de forces",
-                    parameters: new() { paramCubeOrigin, paramCubeDimensions, paramForce1Target, paramForce2Target, paramForce3Target },
+                    parameters: new() { paramCubeOrigin, paramCubeDimensions, paramForceMultiplier, paramForce1Target, paramForce2Target, paramForce3Target },
                     elements: new() { elemCube, elemForce1, elemForce2, elemForce3 },
                     steps: new() {
                         new Step(applyBindings: new() {

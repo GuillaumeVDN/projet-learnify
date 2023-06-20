@@ -8,11 +8,15 @@ namespace VRSimulation.Elements {
     public class ElementVector : Element, Applicable {
         /** The target parameter of this force */
         public readonly ParamVector3 Target;
+        
+        /** The force multiplier when applied to other elements */
+        public readonly ParamFloat ForceMultiplier;
 
         public ElementVector(string name, ParamVector3 origin,
-            ParamVector3 target
+            ParamVector3 target, ParamFloat forceMultiplier
         ) : base(name, origin) {
             Parameters.Add(Target = target);
+            Parameters.Add(ForceMultiplier = forceMultiplier);
         }
 
         public override RenderedObject BuildRendered() =>
@@ -23,9 +27,9 @@ namespace VRSimulation.Elements {
             foreach (var obj in rendered.GetCreatedGameObjects()) {
                 var comp = obj.GetComponent<Rigidbody>();
                 if (comp) {
+                    var force = (Target.CurrentValue.Value - Origin.CurrentValue.Value) * ForceMultiplier.CurrentValue.Value;
                     comp.useGravity = true;
-                    comp.AddForce(Target.CurrentValue.Value, ForceMode.Impulse);
-                    Debug.Log("Applied force " + Target.CurrentValue.Value + " to " + element.Name);
+                    comp.AddForce(force, ForceMode.Impulse);
                 }
             }
         }

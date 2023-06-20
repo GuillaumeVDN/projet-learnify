@@ -116,10 +116,10 @@ namespace VRSimulation {
                 
                 // setup change checker
                 var dependingElements = Simulation.Elements.FindAll(it => it.Parameters.Contains(param));
-                var prev = targetObj.transform.position;
+                var prev = targetObj.transform.localPosition;
                 
                 _vectorTargets[param] = () => {
-                    var curr = targetObj.transform.position;
+                    var curr = targetObj.transform.localPosition;
                     var diff = (prev - curr).magnitude;
                     if (diff > 0.01f) {
                         param.CurrentValue.Value = curr;
