@@ -48,32 +48,31 @@
                                    Margin="8,8,0,5" Foreground="#2A2E88" />
                     </Border>
                     
-                    <ToggleButton x:Name="sauvegarde" Height="30" Width="50" HorizontalAlignment="Left"
-                                  Background="#FFAE00" DockPanel.Dock="Right">
+                    <ToggleButton x:Name="sauvegarde" Height="30" Width="50" HorizontalAlignment="Left" Background="#FFAE00" DockPanel.Dock="Right">
                         <StackPanel>
                             <TextBlock FontWeight="Bold" Foreground="white">Fin</TextBlock>
-                            <Popup Name="myPopup" IsOpen="{Binding IsChecked, ElementName=sauvegarde}" Width="100" Height="500">
-                                <Border BorderThickness="1" CornerRadius="15" Height="350" Background="white">
+                            <Popup Name="myPopup" IsOpen="{Binding IsChecked, ElementName=sauvegarde}" Width="100" Height="300">
+                                <Border BorderThickness="1" CornerRadius="15" Background="white">
                                     <DockPanel Margin="20,20,20,20" LastChildFill="False">
-                                        <TextBlock Foreground="#2A2E88" FontWeight="Bold" FontSize="20" DockPanel.Dock="Top">
+                                        <TextBlock Foreground="#2A2E88" FontWeight="Bold" FontSize="15" DockPanel.Dock="Top">
                                             Fin de simulation
                                         </TextBlock>
-                                        <TextBlock Foreground="#2A2E88" FontWeight="DemiBold" DockPanel.Dock="Top" Margin="0,20,0,10">
+                                        <TextBlock Foreground="#2A2E88" FontWeight="DemiBold" DockPanel.Dock="Top" Margin="0,20,0,10" FontSize="10">
                                             Nom de la classe
                                         </TextBlock>
                                         <TextBox Foreground="#2A2E88" Background="white" FontWeight="DemiBold" BorderBrush="#0F70B7" BorderThickness="1" DockPanel.Dock="Top">
                                         </TextBox>
-                                        <TextBlock Foreground="#2A2E88" FontWeight="DemiBold" DockPanel.Dock="Top" Margin="0,20,0,10">
+                                        <TextBlock Foreground="#2A2E88" FontWeight="DemiBold" DockPanel.Dock="Top" Margin="0,20,0,10" FontSize="10">
                                             Commentaire
                                         </TextBlock>
                                         <TextBox Foreground="#2A2E88" Background="white" FontWeight="DemiBold"
-                                                 BorderBrush="#0F70B7" Height="100" AcceptsReturn="True"
+                                                 BorderBrush="#0F70B7" Height="50" AcceptsReturn="True"
                                                  TextWrapping="Wrap"
                                                  ScrollViewer.VerticalScrollBarVisibility="Auto"
                                                  BorderThickness="1" DockPanel.Dock="Top">
                                         </TextBox>
                                         <DockPanel DockPanel.Dock="Top" LastChildFill="False" Margin="0,20,0,0">
-                                            <Button Background="#8ABEE1" Foreground="white" FontWeight="Bold" DockPanel.Dock="Left">
+                                            <Button Background="#8ABEE1" Foreground="white" FontWeight="Bold" DockPanel.Dock="Left" Margin="0,0,5,0">
                                                 Ne pas enregistrer
                                             </Button>
                                             <Button Background="#F9B233" Foreground="white" FontWeight="Bold" DockPanel.Dock="Right">
