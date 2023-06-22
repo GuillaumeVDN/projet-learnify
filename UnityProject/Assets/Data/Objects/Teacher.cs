@@ -9,13 +9,13 @@ namespace Data.Objects {
         public DateTime UsageTime { get; }
         public int IdInstitution { get; }
 
-        public Teacher(int idTeacher, string firstName, string lastName, bool isActive, DateTime usageTime, int idInstitution) {
-            IdTeacher = idTeacher;
-            FirstName = firstName;
-            LastName = lastName;
-            IsActive = isActive;
-            UsageTime = usageTime;
-            IdInstitution = idInstitution;
+        public Teacher(SqlDataReader reader) {
+            IdTeacher = reader.GetInt32(0);
+            FirstName = reader.GetString(1);
+            LastName = reader.GetString(2);
+            IsActive = reader.GetBoolean(3);
+            UsageTime = reader.GetDateTime(4);
+            IdInstitution = reader.GetInt32(5);
         }
     }
 }

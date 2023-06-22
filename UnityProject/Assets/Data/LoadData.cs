@@ -3,10 +3,93 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Data;
 using System.Data.SqlClient;
+using Data.Objects;
+using Data.TempDataContainer;
 
 public class LoadData : MonoBehaviour
 {
-    // TODO : adapt to new classes system
+    void load(string teacherLogin)
+    {
+        string connectionString = @"Data Source=34.22.191.171,1433;Initial Catalog=learnify;User ID=sqlserver;Password=52mXag!3D!288i&ZUVMX";
+        SqlConnection cnn = new SqlConnection(connectionString);
+        cnn.Open();
+
+            using (SqlCommand command = new SqlCommand($"SELECT * FROM teacher WHERE login = {teacherLogin}", connection))
+            {
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {               
+                    Teacher teacher = new Teacher(reader);
+                    TempDataContainer.INST.Teachers.Add(teacher.IdTeacher, teacher);
+                }
+                reader.Close();
+            }
+
+            using (SqlCommand command = new SqlCommand($"SELECT * FROM institution WHERE id_institution IN ({ string.Join(", ", TempDataContainer.INST.Teachers.Keys.Select(k => k.ToString())) })", connection))
+            {
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {               
+                    Institution institution = new Institution(reader);
+                    TempDataContainer.INST.Institutions.Add(institution.IdInstitution, institution);
+                }
+                reader.Close();
+            }
+
+            using (SqlCommand command = new SqlCommand($"SELECT * FROM subject WHERE id_subject IN (SELECT id_subject FROM teacher_subject WHERE id_teacher = {teacherLogin})", connection))
+            {
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {               
+                    Subject subject = new Subject(reader);
+                    TempDataContainer.INST.Subjects.Add(subject.IdSubject, subject);
+                }
+                reader.Close();
+            }
+            using (SqlCommand command = new SqlCommand($"SELECT * FROM theme WHERE id_subject IN ({ string.Join(", ", TempDataContainer.INST.Subjects.Keys.Select(k => k.ToString())) })", connection))
+            {
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {               
+                    Theme theme = new Theme(reader);
+                    TempDataContainer.INST.Themes.Add(theme.IdTheme, theme);
+                }
+                reader.Close();
+            }
+
+            using (SqlCommand command = new SqlCommand($"SELECT * FROM chapter WHERE id_theme IN ({ string.Join(", ", TempDataContainer.INST.Themes.Keys.Select(k => k.ToString())) })", connection))
+            {
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {               
+                    Chapter chapter = new Chapter(reader);
+                    TempDataContainer.INST.Chapters.Add(chapter.IdChapter, chapter);
+                }
+                reader.Close();
+            }
+
+            using (SqlCommand command = new SqlCommand($"SELECT * FROM simulation WHERE id_chapter IN ({ string.Join(", ", TempDataContainer.INST.Chapters.Keys.Select(k => k.ToString())) })", connection))
+            {
+                SqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {               
+                    Simulation simulation = new Simulation(reader);
+                    TempDataContainer.INST.Simulations.Add(simulation.IdSimulation, simulation);
+                }
+                reader.Close();
+            }
+
+        cnn.Close();
+    
+    }
+
+    void test() {
+        load("msube");
+        Console.WriteLine(TempDataContainer.INST.Subjects); 
+        Console.WriteLine(TempDataContainer.INST.Themes); 
+        Console.WriteLine(TempDataContainer.INST.Chapters); 
+        Console.WriteLine(TempDataContainer.INST.Simulations); 
+    }
     
     /*public int idTeacher = 0;
     public Connection connection;
@@ -16,7 +99,6 @@ public class LoadData : MonoBehaviour
     private string logRequest;
     private string simulationRequest;
     private string themeRequest;
-
 
     void Start()
     {

@@ -11,16 +11,16 @@ namespace Data.Objects {
         public DateTime ContractStart { get; }
         public DateTime ContractEnd { get; }
 
-        public Institution(int idInstitution, string license, string institutionName, string street, int zipcode,
-            string city, DateTime contractStart, DateTime contractEnd) {
-            IdInstitution = idInstitution;
-            License = license;
-            InstitutionName = institutionName;
-            Street = street;
-            ZIPCode = zipcode;
-            City = city;
-            ContractStart = contractStart;
-            ContractEnd = contractEnd;
+        public Institution(SqlDataReader reader) {
+
+            IdInstitution = reader.GetInt32(0);
+            License = reader.GetString(1);
+            InstitutionName = reader.GetString(2);
+            Street = reader.GetString(3);
+            ZIPCode = reader.GetInt32(4);
+            City = reader.GetString(5);
+            ContractStart = reader.GetDateTime(6);
+            ContractEnd = reader.GetDateTime(7);
         }
     }
 }

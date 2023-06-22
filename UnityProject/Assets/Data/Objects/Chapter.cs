@@ -10,10 +10,11 @@ namespace Data.Objects {
 
         public ICommand UIOpenPageCommand { get; }
 
-        public Chapter(int idChapter, string chapterName, int idTheme) {
-            IdChapter = idChapter;
-            ChapterName = chapterName;
-            IdTheme = idTheme;
+        public Chapter(SqlDataReader reader) {
+            
+            IdChapter = reader.GetInt32(0);
+            ChapterName = reader.GetString(1);
+            IdTheme = reader.GetInt32(2);
             
             UIOpenPageCommand = new UIDelegateCommand(_ => {
                 PageRoot.INST.ShownChapter = this;

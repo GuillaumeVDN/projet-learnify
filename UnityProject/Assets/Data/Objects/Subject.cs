@@ -10,9 +10,9 @@ namespace Data.Objects {
         
         public ICommand UIOpenPageCommand { get; }
 
-        public Subject(int _idSubject, string _subjectName) {
-            IdSubject = _idSubject;
-            SubjectName = _subjectName;
+        public Subject(SqlDataReader reader) {
+            IdSubject = reader.GetInt32(0);
+            SubjectName = reader.GetString(1);
             
             UIOpenPageCommand = new UIDelegateCommand(_ => {
                 PageRoot.INST.ShownSubject = this;

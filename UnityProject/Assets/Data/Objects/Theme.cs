@@ -1,3 +1,4 @@
+using System.Xml.Linq;
 using System.Windows.Input;
 using UI;
 using Utils;
@@ -11,11 +12,11 @@ namespace Data.Objects {
 
         public ICommand UIOpenPageCommand { get; }
 
-        public Theme(int idTheme, string themeName, string classLevel, int idSubject) {
-            IdTheme = idTheme;
-            ThemeName = themeName;
-            ClassLevel = classLevel;
-            IdSubject = idSubject;
+        public Theme(SqlDataReader reader) {
+            IdTheme = reader.GetInt32(0);
+            ThemeName = reader.GetString(1);
+            ClassLevel = reader.GetInt32(2);
+            IdSubject = reader.GetInt32(3);
             
             UIOpenPageCommand = new UIDelegateCommand(_ => {
                 PageRoot.INST.ShownTheme = this;

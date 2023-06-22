@@ -12,11 +12,11 @@ namespace Data.Objects {
 
         public ICommand UIOpenPageCommand { get; }
 
-        public Simulation(int idSimulation, string simulationName, int idChapter, int type) {
-            IdSimulation = idSimulation;
-            SimulationName = simulationName;
-            IdChapter = idChapter;
-            Type = type;
+        public Simulation(SqlDataReader reader) {
+            IdSimulation = reader.GetInt32(0);
+            SimulationName = reader.GetString(1);
+            IdChapter = reader.GetInt32(2);
+            Type = reader.GetInt32(3);
             
             UIOpenPageCommand = new UIDelegateCommand(_ => {
                 VRSettingsManager.INST.ActiveSimulation = (VRSimulationEnum) IdSimulation;

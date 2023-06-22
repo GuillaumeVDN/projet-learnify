@@ -5,12 +5,25 @@ using System;
 
 namespace DatabaseSystem.ScriptableObjects
 {
-    [CreateAssetMenu]
-    public class Connection : ScriptableObject
+    public class Connection : MonoBehavior
     {
-        public string dataSource;
-        public string userID;
-        public string password;
-        public string initialCatalog;
+        void login(string teacherLogin, string teacherPassword) {
+
+            string connectionString = @"Data Source=34.22.191.171,1433;Initial Catalog=learnify;User ID=sqlserver;Password=52mXag!3D!288i&ZUVMX";
+            SqlConnection cnn = new SqlConnection(connectionString);
+            cnn.Open();
+
+            using (SqlCommand command = new SqlCommand($"SELECT * FROM teacher WHERE login = {teacherLogin} AND password = HASHBYTES('SHA2_256', '{teacherPassword}')", connection))
+            {
+                SqlDataReader reader = command.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    LoadData.load(teacherLogin);
+                }
+                reader.Close();
+            }
+
+            cnn.Close();
+        }
     }
 }
