@@ -102,23 +102,26 @@ namespace VRSimulation {
                     slider.maxValue = param.MaxValue;
                     slider.value = param.CurrentValue.Value;
 
-                    // setup listener
-                    var dependingElements = Simulation.Elements.FindAll(it => it.Parameters.Contains(param));
-                    slider.onValueChanged.AddListener(value => {
-                        param.CurrentValue.Value = value;
+                    // setup listener to refresh text
+                    slider.onValueChanged.AddListener(value => { param.CurrentValue.Value = value; });
+                    param.CurrentValue.OnChange += (_, value) => {
                         sliderTextValue.text = value.ToString("F2");
-
-                        _toRefresh.AddRange(dependingElements);
-                    });
+                        slider.SetValueWithoutNotify(value);
+                    };
 
                     _sliders[param] = slider;
                 }
             }
             
-            // setup listeners for string params
+            // setup listeners for all params (so that teacher UI triggers refresh too)
             foreach (var param in Simulation.Parameters) {
-                if (param is ParamFloat or ParamVector3) continue;
-                if (param is ParamString str) {
+                if (param is ParamFloat flt) {
+                    var dependingElements = Simulation.Elements.FindAll(it => it.Parameters.Contains(param));
+                    flt.CurrentValue.OnChange += (_, _) => {
+                        _toRefresh.AddRange(dependingElements);
+                    };
+                }
+                else if (param is ParamString str) {
                     var dependingElements = Simulation.Elements.FindAll(it => it.Parameters.Contains(param));
                     str.CurrentValue.OnChange += (_, _) => _toRefresh.AddRange(dependingElements);
                 }

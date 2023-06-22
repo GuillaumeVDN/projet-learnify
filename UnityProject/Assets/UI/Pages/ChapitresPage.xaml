@@ -13,8 +13,7 @@
             </Border>
             <Border Margin="4" DockPanel.Dock="Right" Height="50">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="Professeur X" FontSize="15" TextAlignment="Left" Margin="0,15,0,5"
-                               Foreground="white" />
+                    <TextBlock Text="Professeur X" FontSize="15" TextAlignment="Left" Margin="0,15,0,5" Foreground="white" />
                     <Button Background="Transparent" Command="{Binding CommandLoginPage}" Width="40">
                         <Image Source="Images/power-icon.png" />
                     </Button>

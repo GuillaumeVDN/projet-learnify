@@ -61,6 +61,7 @@ namespace UI {
         public ICommand CommandSimulationReset { get; }
         
         public ObservableCollection<ParamStringWPF> SimulationParamStrings { get; } = new();
+        public ObservableCollection<ParamFloatWPF> SimulationParamFloats { get; } = new();
         
         public PageRoot() {
             _instance = this;
@@ -89,19 +90,44 @@ namespace UI {
 
             CommandSimulationLaunch = new UIDelegateCommand(_ => VRSimulationManager.INST.ActiveSimulation.LaunchSimulation());
             CommandSimulationReset = new UIDelegateCommand(_ => VRSimulationManager.INST.ActiveSimulation.ResetSimulation());
-            
-            var control = (ItemsControl) SimulationPageInstance.FindName("SimulationParamStringsControl");
-            control.LayoutUpdated += (_, _) => {
-                var boxes = GetTextBoxesFromItemsControl(control);
+
+            var paramStringsControl = (ItemsControl) SimulationPageInstance.FindName("SimulationParamStringsControl");
+            paramStringsControl.LayoutUpdated += (_, _) => {
+                var boxes = GetTextBoxesFromItemsControl(paramStringsControl);
                 foreach (var box in boxes) {
-                    var tuple = SimulationParamStrings.FirstOrDefault(t => (string) box.Tag == t.Param.Name)!;
+                    var tuple = SimulationParamStrings.FirstOrDefault(t => (string)box.Tag == t.Param.Name)!;
+                    
                     if (tuple.RegisteredListener != null)
                         box.TextChanged -= tuple.RegisteredListener;
+                    
                     tuple.RegisteredListener = (_, _) => {
                         var newValue = box.Text;
-                        Debug.Log("newValue for " + tuple.Param.Name + " is " + newValue);
-                        if (tuple.Param.CurrentValue.Value != newValue)
+                        if (tuple.Param.CurrentValue.Value != newValue) {
+                            Debug.Log("New value for " + tuple.Param.Name + " is " + newValue);
                             tuple.Param.CurrentValue.Value = newValue;
+                        }
+                    };
+                    box.TextChanged += tuple.RegisteredListener;
+                }
+            };
+
+            var paramFloatsControl = (ItemsControl) SimulationPageInstance.FindName("SimulationParamFloatsControl");
+            paramFloatsControl.LayoutUpdated += (_, _) => {
+                var boxes = GetTextBoxesFromItemsControl(paramFloatsControl);
+                foreach (var box in boxes) {
+                    var tuple = SimulationParamFloats.FirstOrDefault(t => (string) box.Tag == t.Param.Name)!;
+                    
+                    if (tuple.RegisteredListener != null)
+                        box.TextChanged -= tuple.RegisteredListener;
+                    
+                    tuple.RegisteredListener = (_, _) => {
+                        var newValue = box.Text;
+                        if (float.TryParse(newValue, out var newValueFloat)) {
+                            if (tuple.Param.CurrentValue.Value != newValueFloat) {
+                                Debug.Log("New value for " + tuple.Param.Name + " is " + newValueFloat);
+                                tuple.Param.CurrentValue.Value = newValueFloat;
+                            }
+                        }
                     };
                     box.TextChanged += tuple.RegisteredListener;
                 }
@@ -127,10 +153,12 @@ namespace UI {
             ShowLaunchButton = onSimulationPage && VRSimulationManager.INST.ActiveSimulation.Simulation is FlowSimulation;
             
             SimulationParamStrings.Clear();
-            if (onSimulationPage)
-                foreach (var p in VRSimulationManager.INST.ActiveSimulation.Simulation.Parameters)
-                    if (p is ParamString param)
-                        SimulationParamStrings.Add(new ParamStringWPF(param));
+            SimulationParamFloats.Clear();
+            if (onSimulationPage) {
+                foreach (var p in VRSimulationManager.INST.ActiveSimulation.Simulation.Parameters.Where(p => p.WhoCanChange.TeacherCanChange()))
+                    if (p is ParamString param) SimulationParamStrings.Add(new ParamStringWPF(param));
+                    else if (p is ParamFloat paramFloat) SimulationParamFloats.Add(new ParamFloatWPF(paramFloat));
+            }
         }
         
         public void RefreshTree() {
@@ -147,10 +175,10 @@ namespace UI {
             ShownSimulations.AddRange(DataContainer.INST.Simulations.Values.Where(simulation => simulation.IdChapter == ShownChapter?.IdChapter));
         }
 
-        private IEnumerable<TextBox> GetTextBoxesFromItemsControl(ItemsControl itemsControl) {
+        private static IEnumerable<TextBox> GetTextBoxesFromItemsControl(ItemsControl itemsControl) {
             foreach (var item in itemsControl.Items) {
                 // Get the container for the item.
-                var container = itemsControl.ItemContainerGenerator.ContainerFromItem(item) as DependencyObject;
+                var container = itemsControl.ItemContainerGenerator.ContainerFromItem(item);
                 if (container != null) {
                     // Find the TextBox in the visual tree of the container.
                     var textBox = FindChild<TextBox>(container);
@@ -161,9 +189,9 @@ namespace UI {
             }
         }
 
-        private T FindChild<T>(DependencyObject parent) where T : DependencyObject {
+        private static T FindChild<T>(DependencyObject parent) where T : DependencyObject {
             if (parent == null) return null;
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++) {
+            for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++) {
                 var child = VisualTreeHelper.GetChild(parent, i);
                 if (child is T typedChild) {
                     return typedChild;
