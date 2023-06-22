@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -9,6 +11,7 @@ using Unity.VisualScripting;
 using Utils;
 using UnityEngine;
 using VRSimulation;
+using VRSimulation.Parameter;
 using Simulation = Data.Objects.Simulation;
 
 namespace UI {
@@ -16,17 +19,17 @@ namespace UI {
         private static PageRoot _instance;
         public static PageRoot INST => _instance;
 
-        private UserControl LoginPageInstance;
-        private UserControl SubjectsPageInstance;
-        private UserControl ThemesPageInstance;
-        private UserControl ChapitresPageInstance;
-        private UserControl SimulationsPageInstance;
-        private UserControl SimulationPageInstance;
+        private readonly UserControl LoginPageInstance;
+        private readonly UserControl SubjectsPageInstance;
+        private readonly UserControl ThemesPageInstance;
+        private readonly UserControl ChapitresPageInstance;
+        private readonly UserControl SimulationsPageInstance;
+        private readonly UserControl SimulationPageInstance;
 
-        private TextBlock ThemesBreadcrumb;
-        private TextBlock ChaptersBreadcrumb;
-        private TextBlock SimulationsBreadcrumb;
-        private TextBlock SimulationBreadcrumb;
+        private readonly TextBlock ThemesBreadcrumb;
+        private readonly TextBlock ChaptersBreadcrumb;
+        private readonly TextBlock SimulationsBreadcrumb;
+        private readonly TextBlock SimulationBreadcrumb;
 
         public ICommand CommandLoginPage { get; }
         public ICommand CommandSubjectsPage { get; }
@@ -34,6 +37,15 @@ namespace UI {
         public ICommand CommandChapitresPage { get; }
         public ICommand CommandSimulationsPage { get; }
         public ICommand CommandSimulationPage { get; }
+
+        public ObservableCollection<Subject> ShownSubjects { get; } = new(DataContainer.INST.Subjects.Values);
+        public Subject ShownSubject { get; set; }
+        public ObservableCollection<Theme> ShownThemes { get; } = new();
+        public Theme ShownTheme { get; set; }
+        public ObservableCollection<Chapter> ShownChapters { get; } = new();
+        public Chapter ShownChapter { get; set; }
+        public ObservableCollection<Simulation> ShownSimulations { get; } = new();
+        public Simulation ShownSimulation { get; set; }
 
         private bool _showLaunchButton = false;
         public bool ShowLaunchButton {
@@ -45,22 +57,14 @@ namespace UI {
                 }
             }
         }
-        
         public ICommand CommandSimulationLaunch { get; }
         public ICommand CommandSimulationReset { get; }
-
-        public ObservableCollection<Subject> ShownSubjects { get; } = new(DataContainer.INST.Subjects.Values);
-        public Subject ShownSubject { get; set; }
-        public ObservableCollection<Theme> ShownThemes { get; } = new();
-        public Theme ShownTheme { get; set; }
-        public ObservableCollection<Chapter> ShownChapters { get; } = new();
-        public Chapter ShownChapter { get; set; }
-        public ObservableCollection<Simulation> ShownSimulations { get; } = new();
-        public Simulation ShownSimulation { get; set; }
-
+        
+        public ObservableCollection<ParamStringWPF> SimulationParamStrings { get; } = new();
+        
         public PageRoot() {
             _instance = this;
-
+            
             NoesisUnity.LoadComponent(this);
             DataContext = this;
 
@@ -71,11 +75,6 @@ namespace UI {
             SimulationsPageInstance = (UserControl) FindName("SimulationsPageInstance");
             SimulationPageInstance = (UserControl) FindName("SimulationPageInstance");
 
-            ThemesBreadcrumb = (TextBlock) ThemesPageInstance.FindName("Breadcrumb");
-            ChaptersBreadcrumb = (TextBlock) ChapitresPageInstance.FindName("Breadcrumb");
-            SimulationsBreadcrumb = (TextBlock) SimulationsPageInstance.FindName("Breadcrumb");
-            SimulationBreadcrumb = (TextBlock) SimulationPageInstance.FindName("Breadcrumb");
-            
             CommandLoginPage = new UIDelegateCommand(_ => SetActivePage(LoginPageInstance));
             CommandSubjectsPage = new UIDelegateCommand(_ => SetActivePage(SubjectsPageInstance));
             CommandThemesPage = new UIDelegateCommand(_ => SetActivePage(ThemesPageInstance));
@@ -83,10 +82,32 @@ namespace UI {
             CommandSimulationsPage = new UIDelegateCommand(_ => SetActivePage(SimulationsPageInstance));
             CommandSimulationPage = new UIDelegateCommand(_ => SetActivePage(SimulationPageInstance));
             
+            ThemesBreadcrumb = (TextBlock) ThemesPageInstance.FindName("Breadcrumb");
+            ChaptersBreadcrumb = (TextBlock) ChapitresPageInstance.FindName("Breadcrumb");
+            SimulationsBreadcrumb = (TextBlock) SimulationsPageInstance.FindName("Breadcrumb");
+            SimulationBreadcrumb = (TextBlock) SimulationPageInstance.FindName("Breadcrumb");
+
             CommandSimulationLaunch = new UIDelegateCommand(_ => VRSimulationManager.INST.ActiveSimulation.LaunchSimulation());
             CommandSimulationReset = new UIDelegateCommand(_ => VRSimulationManager.INST.ActiveSimulation.ResetSimulation());
+            
+            var control = (ItemsControl) SimulationPageInstance.FindName("SimulationParamStringsControl");
+            control.LayoutUpdated += (_, _) => {
+                var boxes = GetTextBoxesFromItemsControl(control);
+                foreach (var box in boxes) {
+                    var tuple = SimulationParamStrings.FirstOrDefault(t => (string) box.Tag == t.Param.Name)!;
+                    if (tuple.RegisteredListener != null)
+                        box.TextChanged -= tuple.RegisteredListener;
+                    tuple.RegisteredListener = (_, _) => {
+                        var newValue = box.Text;
+                        Debug.Log("newValue for " + tuple.Param.Name + " is " + newValue);
+                        if (tuple.Param.CurrentValue.Value != newValue)
+                            tuple.Param.CurrentValue.Value = newValue;
+                    };
+                    box.TextChanged += tuple.RegisteredListener;
+                }
+            };
         }
-
+        
         private void SetActivePage(UserControl page) {
             LoginPageInstance.Visibility = Visibility.Hidden;
             SubjectsPageInstance.Visibility = Visibility.Hidden;
@@ -96,23 +117,22 @@ namespace UI {
             SimulationPageInstance.Visibility = Visibility.Hidden;
             page.Visibility = Visibility.Visible;
 
-            if (SimulationPageInstance.Visibility == Visibility.Visible) {
-                VRSettingsManager.INST.StudentPOV.enabled = true;
-                ShowLaunchButton = VRSimulationManager.INST.ActiveSimulation.Simulation is FlowSimulation;
-                Debug.Log("ShowLaunchButton = " + ShowLaunchButton + " (ActiveSimulation.Simulation is = " + (VRSimulationManager.INST.ActiveSimulation.Simulation) + ")");
-            } else {
-                ShowLaunchButton = false;
-                VRSettingsManager.INST.StudentPOV.enabled = false;
-            }
-
             ThemesBreadcrumb.Text = ShownSubject?.SubjectName;
             ChaptersBreadcrumb.Text = KeepLastXChars(ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName, 40);
             SimulationsBreadcrumb.Text = KeepLastXChars(ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName + " > " + ShownChapter?.ChapterName, 40);
             SimulationBreadcrumb.Text = ShownSimulation?.SimulationName;
+
+            var onSimulationPage = SimulationPageInstance.Visibility == Visibility.Visible;
+            VRSettingsManager.INST.StudentPOV.enabled = onSimulationPage;
+            ShowLaunchButton = onSimulationPage && VRSimulationManager.INST.ActiveSimulation.Simulation is FlowSimulation;
+            
+            SimulationParamStrings.Clear();
+            if (onSimulationPage)
+                foreach (var p in VRSimulationManager.INST.ActiveSimulation.Simulation.Parameters)
+                    if (p is ParamString param)
+                        SimulationParamStrings.Add(new ParamStringWPF(param));
         }
-
-        private static string KeepLastXChars(string str, int limit) => str.Length > limit ? "..." + str[^limit..] : str;
-
+        
         public void RefreshTree() {
             ShownSubjects.Clear();
             ShownSubjects.AddRange(DataContainer.INST.Subjects.Values);
@@ -126,7 +146,37 @@ namespace UI {
             ShownSimulations.Clear();
             ShownSimulations.AddRange(DataContainer.INST.Simulations.Values.Where(simulation => simulation.IdChapter == ShownChapter?.IdChapter));
         }
-        
+
+        private IEnumerable<TextBox> GetTextBoxesFromItemsControl(ItemsControl itemsControl) {
+            foreach (var item in itemsControl.Items) {
+                // Get the container for the item.
+                var container = itemsControl.ItemContainerGenerator.ContainerFromItem(item) as DependencyObject;
+                if (container != null) {
+                    // Find the TextBox in the visual tree of the container.
+                    var textBox = FindChild<TextBox>(container);
+                    if (textBox != null) {
+                        yield return textBox;
+                    }
+                }
+            }
+        }
+
+        private T FindChild<T>(DependencyObject parent) where T : DependencyObject {
+            if (parent == null) return null;
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++) {
+                var child = VisualTreeHelper.GetChild(parent, i);
+                if (child is T typedChild) {
+                    return typedChild;
+                }
+                var foundChild = FindChild<T>(child);
+                if (foundChild != null) {
+                    return foundChild;
+                }
+            }
+            return null;
+        }
+
+        private static string KeepLastXChars(string str, int limit) => str.Length > limit ? "..." + str[^limit..] : str;
 
         // INotifyPropertyChanged implementation
         public event PropertyChangedEventHandler PropertyChanged;

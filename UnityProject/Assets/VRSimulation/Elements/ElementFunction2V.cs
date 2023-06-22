@@ -32,9 +32,8 @@ namespace VRSimulation.Elements {
             Parameters.Add(MinY = minY);
             Parameters.Add(MaxY = maxY);
             Parameters.AddRange((FunctionParameters = functionParameters).Values);
-            
-            Formula = formula;
-            Resolution = resolution;
+            Parameters.Add(Formula = formula);
+            Parameters.Add(Resolution = resolution);
         }
 
         public override RenderedObject BuildRendered() {

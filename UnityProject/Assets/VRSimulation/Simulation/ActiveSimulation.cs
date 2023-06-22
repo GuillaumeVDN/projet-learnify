@@ -114,6 +114,15 @@ namespace VRSimulation {
                     _sliders[param] = slider;
                 }
             }
+            
+            // setup listeners for string params
+            foreach (var param in Simulation.Parameters) {
+                if (param is ParamFloat or ParamVector3) continue;
+                if (param is ParamString str) {
+                    var dependingElements = Simulation.Elements.FindAll(it => it.Parameters.Contains(param));
+                    str.CurrentValue.OnChange += (_, _) => _toRefresh.AddRange(dependingElements);
+                }
+            }
         }
 
         public void RegisterObjects() {

@@ -20,7 +20,7 @@ namespace VRSimulation.Parameter {
         public readonly T DefaultValue;
 
         /** The current value of this parameter and an event that's called when it changes */
-        public readonly WatchableProperty<T> CurrentValue;
+        public WatchableProperty<T> CurrentValue { get; }
 
         public Param(string name, T defaultValue, AllowChange whoCanChange = AllowChange.EVERYONE) {
             Name = name;
