@@ -13,12 +13,12 @@
                     <TextBlock Text="Connexion" FontSize="20" TextAlignment="Center" Margin="0,0,0,0" Foreground="white"/>
                     <Line X1="0" Y1="0" X2="300" Y2="0" Stroke="white" StrokeThickness="1" Margin="4" />
                     <TextBlock Text="Code établissement" FontSize="15" TextAlignment="Left" Margin="0,5,0,5" Foreground="white"/>
-                    <TextBox x:Name="codeEta" Placeholder="Placeholder" Margin="0,0,0,10" Background="white" Foreground="#2A2E88"/>
+                    <TextBox x:Name="IdInstitution" Placeholder="Placeholder" Margin="0,0,0,10" Background="white" Foreground="#2A2E88"/>
                     <TextBlock Text="Identifiant utilisateur" FontSize="15" TextAlignment="Left" Margin="0,0,0,5" Foreground="white"/>
-                    <TextBox x:Name="userName" Placeholder="Placeholder" Margin="0,0,0,10" Background="white" Foreground="#2A2E88"/>
+                    <TextBox x:Name="TeacherLogin" Placeholder="Placeholder" Margin="0,0,0,10" Background="white" Foreground="#2A2E88"/>
                     <TextBlock Text="Mot de passe" FontSize="15" TextAlignment="Left" Margin="0,0,0,5" Foreground="white"/>
-                    <TextBox x:Name="mdp" Placeholder="Placeholder" Margin="0,0,0,10" Background="white" Foreground="#2A2E88"/>
-                    <Button  Command="{Binding CommandSubjectsPage}" Content="Connexion" Background="#F9B233" Margin="0,0,0,10" FontSize="15" Width="100"/>
+                    <PasswordBox x:Name="TeacherPassword" Placeholder="Placeholder" Margin="0,0,0,10" Background="white" Foreground="#2A2E88"/>
+                    <Button Command="{Binding CommandTryLogin}" Content="Connexion" Background="#F9B233" Margin="0,0,0,10" FontSize="15" Width="100"/>
                     <StackPanel Orientation="Horizontal" >
                         <TextBlock Text="Politique de confidentialité" FontSize="10" TextAlignment="Center" Margin="0,0,20,20" Foreground="white"/>
                         <TextBlock Text="Mot de passe oublié" FontSize="10" TextAlignment="Center" Margin="20,0,0,20" Foreground="white"/>

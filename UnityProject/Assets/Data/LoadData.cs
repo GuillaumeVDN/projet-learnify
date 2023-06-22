@@ -8,30 +8,37 @@ using Utils;
 
 public class LoadData : MonoBehaviour {
     
+    private static LoadData _instance;
+    public static LoadData INST {
+        get {
+            if (_instance == null) _instance = FindObjectOfType<LoadData>();
+            return _instance;
+        }
+    }
+
     private const string connectionString = @"Data Source=34.22.191.171,1433;Initial Catalog=learnify;User ID=sqlserver;Password=52mXag!3D!288i&ZUVMX";
     
-    public void LoginAndLoad(string teacherLogin, string teacherPassword) {
+    public bool LoginAndLoad(int idInstitution, string teacherLogin, string teacherPassword) {
+        var found = false;
+        
+        DataContainer.INST.Teachers.Clear();
+        DataContainer.INST.Institutions.Clear();
+        DataContainer.INST.Subjects.Clear();
+        DataContainer.INST.Themes.Clear();
+        DataContainer.INST.Chapters.Clear();
+        DataContainer.INST.Simulations.Clear();
+        
+        Debug.Log("Trying to connect with idInstitution = " + idInstitution + ", teacher = " + teacherLogin + " and password = " + teacherPassword + "...");
         var connection = new SqlConnection(connectionString);
         connection.Open();
         
-        using (var loginCommand = new SqlCommand($"SELECT * FROM teacher WHERE login = '{teacherLogin}' AND password = HASHBYTES('SHA2_256', '{teacherPassword}')", connection)) {
+        using (var loginCommand = new SqlCommand($"SELECT * FROM teacher WHERE id_institution = {idInstitution} AND login = '{teacherLogin}' AND password = HASHBYTES('SHA2_256', '{teacherPassword}')", connection)) {
             var loginReader = loginCommand.ExecuteReader();
             if (loginReader.HasRows) {
                 loginReader.Read();
-                var idTeacher = loginReader.GetInt32(0);
+                var teacher = new Teacher(loginReader);
+                DataContainer.INST.Teachers.Add(teacher.IdTeacher, teacher);
                 loginReader.Close();
-                
-                Debug.Log(">> FOUND idTeacher = " + idTeacher);
-                
-                using (var command = new SqlCommand($"SELECT * FROM teacher WHERE login = '{teacherLogin}'", connection)) {
-                    //Debug.Log("Running command " + command.CommandText);
-                    var reader = command.ExecuteReader();
-                    while (reader.Read()) {
-                        var teacher = new Teacher(reader);
-                        DataContainer.INST.Teachers.Add(teacher.IdTeacher, teacher);
-                    }
-                    reader.Close();
-                }
                 
                 Debug.Log(">> FOUND Teachers = " + DataContainer.INST.Teachers.Log());
 
@@ -48,7 +55,7 @@ public class LoadData : MonoBehaviour {
                 
                 Debug.Log(">> FOUND Institutions = " + DataContainer.INST.Institutions.Log());
 
-                using (var command = new SqlCommand($"SELECT * FROM subject WHERE id_subject IN (SELECT id_subject FROM teacher_subject WHERE id_teacher = {idTeacher})", connection)) {
+                using (var command = new SqlCommand($"SELECT * FROM subject WHERE id_subject IN (SELECT id_subject FROM teacher_subject WHERE id_teacher = {teacher.IdTeacher})", connection)) {
                     /*Debug.Log("Running command " + command.CommandText);
                     using (var cmd = new SqlCommand($"SELECT id_subject FROM teacher_subject WHERE id_teacher = {idTeacher}", connection)) {
                         var r = cmd.ExecuteReader();
@@ -108,6 +115,7 @@ public class LoadData : MonoBehaviour {
                 
                 Debug.Log(">> FOUND Simulations = " + DataContainer.INST.Simulations.Log());
                 
+                found = true;
                 PageRoot.INST.RefreshTree();
             } else {
                 loginReader.Close();
@@ -115,10 +123,6 @@ public class LoadData : MonoBehaviour {
         }
 
         connection.Close();
-    }
-
-    private void Start() {
-        Debug.Log("Loading...");
-        LoginAndLoad("msube", "azerty");
+        return found;
     }
 }

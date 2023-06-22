@@ -30,7 +30,18 @@ namespace UI {
         private readonly TextBlock ChaptersBreadcrumb;
         private readonly TextBlock SimulationsBreadcrumb;
         private readonly TextBlock SimulationBreadcrumb;
+        private string _teacherName = "?";
+        public string TeacherName {
+            get => _teacherName;
+            set {
+                if (_teacherName != value) {
+                    _teacherName = value;
+                    OnPropertyChanged("TeacherName");
+                }
+            }
+        }
 
+        public ICommand CommandTryLogin { get; }
         public ICommand CommandLoginPage { get; }
         public ICommand CommandSubjectsPage { get; }
         public ICommand CommandThemesPage { get; }
@@ -76,6 +87,23 @@ namespace UI {
             SimulationsPageInstance = (UserControl) FindName("SimulationsPageInstance");
             SimulationPageInstance = (UserControl) FindName("SimulationPageInstance");
 
+            var IdInstitution = (TextBox) LoginPageInstance.FindName("IdInstitution");
+            var TeacherLogin = (TextBox) LoginPageInstance.FindName("TeacherLogin");
+            var TeacherPassword = (PasswordBox) LoginPageInstance.FindName("TeacherPassword");
+            CommandTryLogin = new UIDelegateCommand(_ => {
+                try {
+                    var idInstitution = int.Parse(IdInstitution.Text);
+                    var teacherLogin = TeacherLogin.Text;
+                    var teacherPassword = TeacherPassword.Password;
+
+                    if (LoadData.INST.LoginAndLoad(idInstitution, teacherLogin, teacherPassword))
+                        SetActivePage(SubjectsPageInstance);
+                    else
+                        Debug.Log("Invalid institution id, login or password");
+                } catch (Exception e) {
+                    Debug.Log("Invalid institution id, login or password");
+                }
+            });
             CommandLoginPage = new UIDelegateCommand(_ => SetActivePage(LoginPageInstance));
             CommandSubjectsPage = new UIDelegateCommand(_ => SetActivePage(SubjectsPageInstance));
             CommandThemesPage = new UIDelegateCommand(_ => SetActivePage(ThemesPageInstance));
@@ -147,6 +175,9 @@ namespace UI {
             ChaptersBreadcrumb.Text = KeepLastXChars(ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName, 40);
             SimulationsBreadcrumb.Text = KeepLastXChars(ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName + " > " + ShownChapter?.ChapterName, 40);
             SimulationBreadcrumb.Text = ShownSimulation?.SimulationName;
+
+            var teacher = DataContainer.INST.Teachers.Values.First();
+            TeacherName = teacher.FirstName + " " + teacher.LastName;
 
             var onSimulationPage = SimulationPageInstance.Visibility == Visibility.Visible;
             VRSettingsManager.INST.StudentPOV.enabled = onSimulationPage;
