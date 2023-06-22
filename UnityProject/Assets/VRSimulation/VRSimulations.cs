@@ -6,13 +6,13 @@ using VRSimulation.Parameter;
 namespace VRSimulation {
     [Serializable]
     public enum VRSimulationEnum {
-        ExerciseForces = 0,
-        ExerciseFunctions = 1,
+        ExerciseForces = 1,
+        SimulationFunctions = 3,
     }
     
     public static class VRSimulationList {
         public static readonly Func<Simulation>[] SimulationBuilders = {
-            // 0 (forces)
+            // 1 (forces)
             () => {
                 var cubeOrigin = new Vector3(0f, 1f, -2f);
                 var paramCubeOrigin = new ParamVector3(cubeOrigin);
@@ -41,7 +41,9 @@ namespace VRSimulation {
                     },
                     validate: () => throw new NotImplementedException());
             },
-            // 1 (functions)
+            // 2 (none)
+            null,
+            // 3 (functions)
             () => {
                 var functionOrigin = new Vector3(0f, 1f, 0f);
                 var paramFunctionOrigin = new ParamVector3(functionOrigin);

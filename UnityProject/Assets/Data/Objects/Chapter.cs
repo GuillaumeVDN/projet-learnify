@@ -1,3 +1,4 @@
+using System.Data.SqlClient;
 using System.Windows.Input;
 using UI;
 using Utils;
@@ -11,7 +12,6 @@ namespace Data.Objects {
         public ICommand UIOpenPageCommand { get; }
 
         public Chapter(SqlDataReader reader) {
-            
             IdChapter = reader.GetInt32(0);
             ChapterName = reader.GetString(1);
             IdTheme = reader.GetInt32(2);
@@ -22,5 +22,7 @@ namespace Data.Objects {
                 PageRoot.INST.CommandSimulationsPage.Execute(null);
             });
         }
+        
+        public override string ToString() => $"IdChapter: {IdChapter}, ChapterName: {ChapterName}, IdTheme: {IdTheme}";
     }
 }

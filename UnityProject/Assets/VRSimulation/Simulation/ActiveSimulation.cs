@@ -26,7 +26,7 @@ namespace VRSimulation {
         private readonly HashSet<GameObject> _uiElements = new();
 
         private void Start() {
-            Simulation = VRSimulationList.SimulationBuilders[(int)VRSettingsManager.INST.ActiveSimulation]();
+            Simulation = VRSimulationList.SimulationBuilders[(int) VRSettingsManager.INST.ActiveSimulation - 1]();
 
             RegisterUI();
             RegisterObjects();

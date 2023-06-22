@@ -1151,8 +1151,9 @@ GameObject:
   m_Component:
   - component: {fileID: 815888386}
   - component: {fileID: 815888387}
+  - component: {fileID: 815888388}
   m_Layer: 0
-  m_Name: TempDataContainer
+  m_Name: DataContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1183,6 +1184,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8f6501cbaf04a7fa7290fa9aa58d867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &815888388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 815888385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 077e7e37df8da67438deba23174f9606, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &835029648

@@ -1,3 +1,4 @@
+using System.Data.SqlClient;
 using System.Windows.Input;
 using UI;
 using Utils;
@@ -25,5 +26,7 @@ namespace Data.Objects {
                 PageRoot.INST.CommandSimulationPage.Execute(null);
             });
         }
+        
+        public override string ToString() => $"IdSimulation: {IdSimulation}, SimulationName: {SimulationName}, IdChapter: {IdChapter}, Type: {Type}";
     }
 }

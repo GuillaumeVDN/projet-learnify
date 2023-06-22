@@ -1,4 +1,4 @@
-using System.Xml.Linq;
+using System.Data.SqlClient;
 using System.Windows.Input;
 using UI;
 using Utils;
@@ -15,7 +15,7 @@ namespace Data.Objects {
         public Theme(SqlDataReader reader) {
             IdTheme = reader.GetInt32(0);
             ThemeName = reader.GetString(1);
-            ClassLevel = reader.GetInt32(2);
+            ClassLevel = reader.GetString(2);
             IdSubject = reader.GetInt32(3);
             
             UIOpenPageCommand = new UIDelegateCommand(_ => {
@@ -24,5 +24,7 @@ namespace Data.Objects {
                 PageRoot.INST.CommandChapitresPage.Execute(null);
             });
         }
+        
+        public override string ToString() => $"IdTheme: {IdTheme}, ThemeName: {ThemeName}, ClassLevel: {ClassLevel}, IdSubject: {IdSubject}";
     }
 }

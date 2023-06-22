@@ -9,5 +9,7 @@ namespace Data.Objects {
             IsActive = isActive;
             IdInstitution = idInstitution;
         }
+
+        public override string ToString() => $"IdAdmin: {IdAdmin}, IsActive: {IsActive}, IdInstitution: {IdInstitution}";
     }
 }

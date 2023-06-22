@@ -17,5 +17,7 @@ namespace Data.Objects {
             EndTime = endTime;
             Note = note;
         }
+        
+        public override string ToString() => $"IdLog: {IdLog}, IdTeacher: {IdTeacher}, IdSimulation: {IdSimulation}, StartTime: {StartTime}, EndTime: {EndTime}, Note: {Note}";
     }
 }

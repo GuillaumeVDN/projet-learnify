@@ -7,5 +7,7 @@ namespace Data.Objects {
             IdTeacher = idTeacher;
             IdSubject = idSubject;
         }
+        
+        public override string ToString() => $"IdTeacher: {IdTeacher}, IdSubject: {IdSubject}";
     }
 }

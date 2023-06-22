@@ -34,7 +34,7 @@ namespace UI {
         private TextBox MyTextbox;
         public ICommand CommandPrintText { get; }
 
-        public ObservableCollection<Subject> ShownSubjects { get; } = new(TempDataContainer.INST.Subjects.Values);
+        public ObservableCollection<Subject> ShownSubjects { get; } = new(DataContainer.INST.Subjects.Values);
         public Subject ShownSubject { get; set; }
         public ObservableCollection<Theme> ShownThemes { get; } = new();
         public Theme ShownTheme { get; set; }
@@ -84,23 +84,25 @@ namespace UI {
             VRSettingsManager.INST.StudentPOV.enabled = SimulationPageInstance.Visibility == Visibility.Visible;
 
             ThemesBreadcrumb.Text = ShownSubject?.SubjectName;
-            ChaptersBreadcrumb.Text = ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName;
-            SimulationsBreadcrumb.Text = ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName + " > " + ShownChapter?.ChapterName;
+            ChaptersBreadcrumb.Text = KeepLastXChars(ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName, 40);
+            SimulationsBreadcrumb.Text = KeepLastXChars(ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName + " > " + ShownChapter?.ChapterName, 40);
             SimulationBreadcrumb.Text = ShownSimulation?.SimulationName;
         }
 
+        private static string KeepLastXChars(string str, int limit) => str.Length > limit ? "..." + str[^limit..] : str;
+
         public void RefreshTree() {
             ShownSubjects.Clear();
-            ShownSubjects.AddRange(TempDataContainer.INST.Subjects.Values);
+            ShownSubjects.AddRange(DataContainer.INST.Subjects.Values);
             
             ShownThemes.Clear();
-            ShownThemes.AddRange(TempDataContainer.INST.Themes.Values.Where(theme => theme.IdSubject == ShownSubject?.IdSubject));
+            ShownThemes.AddRange(DataContainer.INST.Themes.Values.Where(theme => theme.IdSubject == ShownSubject?.IdSubject));
             
             ShownChapters.Clear();
-            ShownChapters.AddRange(TempDataContainer.INST.Chapters.Values.Where(chapitre => chapitre.IdTheme == ShownTheme?.IdTheme));
+            ShownChapters.AddRange(DataContainer.INST.Chapters.Values.Where(chapitre => chapitre.IdTheme == ShownTheme?.IdTheme));
 
             ShownSimulations.Clear();
-            ShownSimulations.AddRange(TempDataContainer.INST.Simulations.Values.Where(simulation => simulation.IdChapter == ShownChapter?.IdChapter));
+            ShownSimulations.AddRange(DataContainer.INST.Simulations.Values.Where(simulation => simulation.IdChapter == ShownChapter?.IdChapter));
         }
 
         private void PrintText(object sender) {
