@@ -13,7 +13,7 @@ public class VRSimulationManager : MonoBehaviour {
 
     public ActiveSimulation ActiveSimulation { get; private set; }
     
-    public void ResetSimulation() {
+    public void ResetActiveSimulation() {
         if (ActiveSimulation) 
             Destroy(ActiveSimulation.gameObject);
         ActiveSimulation = new GameObject("ActiveSimulation").AddComponent<ActiveSimulation>();

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows.Input;
 using Data;
@@ -7,9 +8,11 @@ using Noesis;
 using Unity.VisualScripting;
 using Utils;
 using UnityEngine;
+using VRSimulation;
+using Simulation = Data.Objects.Simulation;
 
 namespace UI {
-    public class PageRoot : UserControl {
+    public class PageRoot : UserControl, INotifyPropertyChanged {
         private static PageRoot _instance;
         public static PageRoot INST => _instance;
 
@@ -31,8 +34,20 @@ namespace UI {
         public ICommand CommandChapitresPage { get; }
         public ICommand CommandSimulationsPage { get; }
         public ICommand CommandSimulationPage { get; }
-        private TextBox MyTextbox;
-        public ICommand CommandPrintText { get; }
+
+        private bool _showLaunchButton = false;
+        public bool ShowLaunchButton {
+            get => _showLaunchButton;
+            set {
+                if (_showLaunchButton != value) {
+                    _showLaunchButton = value;
+                    OnPropertyChanged("ShowLaunchButton");
+                }
+            }
+        }
+        
+        public ICommand CommandSimulationLaunch { get; }
+        public ICommand CommandSimulationReset { get; }
 
         public ObservableCollection<Subject> ShownSubjects { get; } = new(DataContainer.INST.Subjects.Values);
         public Subject ShownSubject { get; set; }
@@ -67,9 +82,9 @@ namespace UI {
             CommandChapitresPage = new UIDelegateCommand(_ => SetActivePage(ChapitresPageInstance));
             CommandSimulationsPage = new UIDelegateCommand(_ => SetActivePage(SimulationsPageInstance));
             CommandSimulationPage = new UIDelegateCommand(_ => SetActivePage(SimulationPageInstance));
-
-            MyTextbox = (TextBox) FindName("mdp");
-            CommandPrintText = new UIDelegateCommand(PrintText);
+            
+            CommandSimulationLaunch = new UIDelegateCommand(_ => VRSimulationManager.INST.ActiveSimulation.LaunchSimulation());
+            CommandSimulationReset = new UIDelegateCommand(_ => VRSimulationManager.INST.ActiveSimulation.ResetSimulation());
         }
 
         private void SetActivePage(UserControl page) {
@@ -80,8 +95,15 @@ namespace UI {
             SimulationsPageInstance.Visibility = Visibility.Hidden;
             SimulationPageInstance.Visibility = Visibility.Hidden;
             page.Visibility = Visibility.Visible;
-            
-            VRSettingsManager.INST.StudentPOV.enabled = SimulationPageInstance.Visibility == Visibility.Visible;
+
+            if (SimulationPageInstance.Visibility == Visibility.Visible) {
+                VRSettingsManager.INST.StudentPOV.enabled = true;
+                ShowLaunchButton = VRSimulationManager.INST.ActiveSimulation.Simulation is FlowSimulation;
+                Debug.Log("ShowLaunchButton = " + ShowLaunchButton + " (ActiveSimulation.Simulation is = " + (VRSimulationManager.INST.ActiveSimulation.Simulation) + ")");
+            } else {
+                ShowLaunchButton = false;
+                VRSettingsManager.INST.StudentPOV.enabled = false;
+            }
 
             ThemesBreadcrumb.Text = ShownSubject?.SubjectName;
             ChaptersBreadcrumb.Text = KeepLastXChars(ShownSubject?.SubjectName + " > " + ShownTheme?.ThemeName, 40);
@@ -104,10 +126,12 @@ namespace UI {
             ShownSimulations.Clear();
             ShownSimulations.AddRange(DataContainer.INST.Simulations.Values.Where(simulation => simulation.IdChapter == ShownChapter?.IdChapter));
         }
+        
 
-        private void PrintText(object sender) {
-            Debug.Log("Text: " + MyTextbox.Text);
-            //CommandPage2();
+        // INotifyPropertyChanged implementation
+        public event PropertyChangedEventHandler PropertyChanged;
+        protected virtual void OnPropertyChanged(string propertyName) {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

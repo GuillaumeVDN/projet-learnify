@@ -5,7 +5,12 @@
              xmlns:noesis="clr-namespace:NoesisGUIExtensions;assembly=Noesis.GUI.Extensions"
              Background="#8ABEE1">
 
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+
     <DockPanel LastChildFill="True">
+        
         <DockPanel Margin="8,8,8,0" Grid.Row="0" LastChildFill="True" DockPanel.Dock="Top">
             <Border Margin="4" Padding="0" DockPanel.Dock="Left" Height="70">
                 <Image Source="Images/logoMasterProject.png" Width="70" />
@@ -21,12 +26,14 @@
             </Border>
             <Border Margin="4" Padding="100" Height="50" />
         </DockPanel>
+        
         <DockPanel Background="#2A2E88" Grid.Row="2" DockPanel.Dock="Bottom">
             <Border Margin="4" Padding="0">
                 <TextBlock Text="Mentions légales" FontSize="15" TextAlignment="Left" Margin="0,0,0,0"
                            Foreground="white" />
             </Border>
         </DockPanel>
+        
         <DockPanel Margin="8,8,8,0" Grid.Row="1" LastChildFill="True" DockPanel.Dock="Top">
             <DockPanel DockPanel.Dock="Left" LastChildFill="True">
                 <DockPanel DockPanel.Dock="Top" LastChildFill="False">
@@ -34,11 +41,13 @@
                             Height="40">
                         <Image Source="Images/back-arrow2.png" />
                     </Button>
+                    
                     <Border CornerRadius="8" Background="Transparent" Margin="0" Padding="0" DockPanel.Dock="Left">
                         <TextBlock x:Name="Breadcrumb" Text="Simulation" FontSize="20" FontWeight="Bold"
                                    TextAlignment="Left"
                                    Margin="8,8,0,5" Foreground="#2A2E88" />
                     </Border>
+                    
                     <ToggleButton x:Name="sauvegarde" Height="30" Width="50" HorizontalAlignment="Left"
                                   Background="#FFAE00" DockPanel.Dock="Right">
                         <StackPanel>
@@ -77,33 +86,38 @@
                         </StackPanel>
                     </ToggleButton>
                 </DockPanel>
+                
                 <DockPanel DockPanel.Dock="Right" LastChildFill="True">
                     <Border DockPanel.Dock="Top" CornerRadius="5" Background="white" Margin="4" Padding="0"
                             Width="150">
                         <DockPanel>
-                            <TextBlock DockPanel.Dock="Top" Text="Actions" FontWeight="Bold" FontSize="15"
-                                       Margin="10,15,10,5" Foreground="#0F70B7" />
+                            <TextBlock DockPanel.Dock="Top" Text="Contrôle de la simulation" FontWeight="Bold" FontSize="15" Margin="10,15,10,5" Foreground="#0F70B7" />
+                            
+                            <!-- Boutons de contrôle de la simulation -->
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-                                <Button Background="Transparent" Command="{Binding CommandLoginPage}" Width="40"
-                                        Height="40">
+                                <!-- Bouton de lancement -->
+                                <Button Background="Transparent" 
+                                        Command="{Binding CommandSimulationLaunch}" 
+                                        Width="40" Height="40"
+                                        Visibility="{Binding ShowLaunchButton, Converter={StaticResource BoolToVis}}">
                                     <Image Source="Images/play-icon.png" />
                                 </Button>
-                                <Button Background="Transparent" Command="{Binding CommandLoginPage}" Width="45"
-                                        Height="45">
+                                
+                                <!-- Bouton de reset -->
+                                <Button Background="Transparent" Command="{Binding CommandSimulationReset}" Width="45" Height="45">
                                     <Image Source="Images/pause-icon.png" />
                                 </Button>
                             </StackPanel>
+                            
+                            <!-- Sliders -->
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="40">
-                                <TextBlock DockPanel.Dock="Top" Text="x" FontWeight="Bold" FontSize="15"
-                                           Margin="10,15,10,5" Foreground="#0F70B7" />
-                                <TextBox x:Name="xValue" Placeholder="x" Margin="0,0,0,10" FontSize="15"
-                                         Background="white" Foreground="#2A2E88" Height="30" />
+                                <TextBlock DockPanel.Dock="Top" Text="x" FontWeight="Bold" FontSize="15" Margin="10,15,10,5" Foreground="#0F70B7" />
+                                <TextBox x:Name="xValue" Placeholder="x" Margin="0,0,0,10" FontSize="15" Background="white" Foreground="#2A2E88" Height="30" />
                             </StackPanel>
+                            
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="40">
-                                <TextBlock DockPanel.Dock="Top" Text="y" FontWeight="Bold" FontSize="15"
-                                           Margin="10,15,10,5" Foreground="#0F70B7" />
-                                <TextBox x:Name="yValue" Placeholder="y" Margin="0,0,0,10" Background="white"
-                                         Foreground="#2A2E88" Height="30" />
+                                <TextBlock DockPanel.Dock="Top" Text="y" FontWeight="Bold" FontSize="15" Margin="10,15,10,5" Foreground="#0F70B7" />
+                                <TextBox x:Name="yValue" Placeholder="y" Margin="0,0,0,10" Background="white" Foreground="#2A2E88" Height="30" />
                             </StackPanel>
                         </DockPanel>
                     </Border>

@@ -18,7 +18,7 @@ namespace VRSimulation {
             }
         }
 
-        public Simulation Simulation { get; private set; }
+        public Simulation Simulation { get; } = VRSimulationList.SimulationBuilders[(int) VRSettingsManager.INST.ActiveSimulation - 1]();
         public readonly Dictionary<Element, RenderedObject> Rendered = new();
         private readonly HashSet<Element> _toRefresh = new();
         private readonly Dictionary<ParamFloat, Slider> _sliders = new();
@@ -26,8 +26,6 @@ namespace VRSimulation {
         private readonly HashSet<GameObject> _uiElements = new();
 
         private void Start() {
-            Simulation = VRSimulationList.SimulationBuilders[(int) VRSettingsManager.INST.ActiveSimulation - 1]();
-
             RegisterUI();
             RegisterObjects();
 
@@ -63,13 +61,13 @@ namespace VRSimulation {
             var transformUIModal = VRSettingsManager.INST.UIModal.transform;
 
             // setup reset button
-            VRSettingsManager.INST.UIModalResetButton.onClick.AddListener(() => { VRSimulationManager.INST.ResetSimulation(); });
+            VRSettingsManager.INST.UIModalResetButton.onClick.AddListener(LaunchSimulation);
             
             // register flow buttons
             if (Simulation is FlowSimulation flow) {
                 var flowButtons = Instantiate(VRSettingsManager.INST.UIModalFlowButtonsPrefab, transformUIModal);
                 var buttonLaunch = flowButtons.transform.Find("LaunchButton").GetComponent<Button>();
-                buttonLaunch.onClick.AddListener(() => { flow.NextStep(); });
+                buttonLaunch.onClick.AddListener(ResetSimulation);
                 
                 _uiElements.Add(flowButtons);
             }
@@ -160,6 +158,15 @@ namespace VRSimulation {
             var rendered = element.BuildRendered();
             rendered.Create(VRSettingsManager.INST.ElementsContainer, element.Origin.CurrentValue.Value);
             Rendered[element] = rendered;
+        }
+        
+        public void LaunchSimulation() {
+            if (Simulation is FlowSimulation flow)
+                flow.NextStep();
+        }
+
+        public void ResetSimulation() {
+            VRSimulationManager.INST.ResetActiveSimulation();
         }
     }
 }
