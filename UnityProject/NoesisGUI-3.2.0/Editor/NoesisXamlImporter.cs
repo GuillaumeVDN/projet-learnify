@@ -224,7 +224,7 @@ class NoesisXamlImporter : ScriptedImporter
             {
                 if (!AssetDatabase.GetLabels(textureImporter).Contains("Noesis"))
                 {
-                    Debug.LogWarning($"{uri} is missing Noesis label");
+                    //Debug.LogWarning($"{uri} is missing Noesis label");
                 }
 
                 if (textureImporter.textureType == TextureImporterType.Sprite &&
